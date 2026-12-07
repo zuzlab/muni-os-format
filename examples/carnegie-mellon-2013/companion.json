@@ -1,6 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not change or add to either, and is not an offer to sell or a solicitation of an offer to buy any security. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not amend either, and is not an offer to sell or a solicitation of an offer to buy any security. It is intended only to restate information in the official statement, but some entries summarize that information in different words. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "preparation": { "preparedBy": { "name": "Muni OS Format project", "role": "other" }, "revision": 1, "revisionDate": "2026-12-07", "issuerApproved": false },
   "document": {
     "kind": "final_os",
     "title": "Allegheny County Higher Education Building Authority Carnegie Mellon University Revenue Bonds, Series of 2013",
@@ -73,7 +74,7 @@
         { "kind": "conduit_loan_payments", "entityRef": "university", "pledgedSource": "University loan payments assigned to the Trustee and amounts in the Indenture funds and accounts other than the Rebate Fund.", "collateralAndLimits": "Limited obligations of the Authority; no general credit or taxing power of the County or Commonwealth is pledged.", "evidenceRefs": ["cover", "loan"] }
       ],
       "ratings": [
-        { "agency": "Standard & Poor’s", "grade": "AA-", "status": "assigned", "scope": "issue", "outlook": "stable", "evidenceRefs": ["cover", "rating"] }
+        { "agencyId": "sp_global", "agency": "Standard & Poor’s", "grade": "AA-", "status": "assigned", "scope": "issue", "outlook": "stable", "evidenceRefs": ["cover", "rating"] }
       ],
       "tax": {
         "federalIncome": "exempt", "individualAmtPreference": false,
@@ -83,7 +84,7 @@
       },
       "continuingDisclosure": {
         "applicability": "applicable", "responsibleEntityRefs": ["university"],
-        "annualSchedule": { "fiscalYearEnd": "06-30", "dueOffset": 180, "offsetUnit": "calendar_days", "firstPeriodEnd": "2013-06-30", "requiredReports": ["Annual financial information and operating data specified in Appendix E"] },
+        "annualSchedules": [{ "responsibleEntityRef": "university", "fiscalYearEnd": "06-30", "dueOffset": 180, "offsetUnit": "calendar_days", "firstPeriodEnd": "2013-06-30", "requiredReports": ["Annual financial information and operating data specified in Appendix E"], "evidenceRefs": ["disclosure"] }],
         "otherReportingTerms": "Provide notices of specified material events through EMMA.",
         "priorComplianceSummary": "The University reports two late filings of annual financial statements and three late filings of financial and operating data for the 2008–2012 period.",
         "evidenceRefs": ["disclosure"]

@@ -17,11 +17,19 @@ The tables name the guidance that discusses each topic. The NFMA page lists deta
 
 Every companion begins with a notice that it is a summary, that it may contain errors, and that the official statement and legal documents control. The [suggested wording](for-issuers.md#the-notice) has not been reviewed by counsel.
 
+## Who made this companion?
+
+| Records | Why it matters |
+| --- | --- |
+| Preparer (an organization such as a municipal advisory firm) and its role | Tells a reader whose work they are relying on. |
+| Revision number and date, and what changed | Shows whether this is the latest version and what was corrected. |
+| Whether the issuer approved it | An issuer-approved companion and a third-party one deserve different weight. |
+
 ## Which filing is this?
 
 | Records | Why it matters | Guidance |
 | --- | --- | --- |
-| Preliminary, final, amendment or supplement; statement date; related filings | Preliminary terms should never be mistaken for final ones. | GFOA |
+| Preliminary, final, amendment, supplement, advance refunding document or offering memorandum; statement date; related filings | Preliminary terms should never be mistaken for final ones. | GFOA |
 | Whether series terms are estimated or final; closing expected or actual | A final OS can still contain estimates. | GFOA |
 
 ## Who pays?
@@ -36,8 +44,8 @@ Every companion begins with a notice that it is a summary, that it may contain e
 | Records | Why it matters | Guidance |
 | --- | --- | --- |
 | Pledge type, pledged source, lien priority, limits | A label such as "revenue bond" is not enough. Fleming County's pledge is rent under a lease the school board renews each year. | MSRB, GFOA |
-| Insurance, guarantee, letter of credit, program support | Grapeview has a state guarantee; the underlying and enhanced ratings differ (A2 and Aa1). | MSRB, GFOA |
-| Ratings, with agency, scope, status, underlying or enhanced | An expected insured rating and an assigned underlying rating are different facts. | GFOA |
+| Insurance, guarantee, letter of credit, program support, with amount and expiration date | Grapeview has a state guarantee; the underlying and enhanced ratings differ (A2 and Aa1). | MSRB, GFOA |
+| Ratings, with agency (from a [shared list](../codelists/rating-agencies.csv)), scope, status, underlying or enhanced | An expected insured rating and an assigned underlying rating are different facts. | GFOA |
 | Material risks, summarized | Points the reader to deal-specific downside. A summary does not replace the risk section. | GFOA (for conduit, asset-backed and assessment debt) |
 
 ## When, and how much?
@@ -53,19 +61,19 @@ Every companion begins with a notice that it is a summary, that it may contain e
 | Records | Why it matters | Guidance |
 | --- | --- | --- |
 | Federal and state tax treatment, AMT, bank qualification | Determines the comparison group and likely buyers. | MSRB, GFOA |
-| Sale method and deal parties | Supports like-for-like comparisons. | GFOA |
+| Sale method and deal parties | Supports like-for-like comparisons. A firm with several roles is listed once. | GFOA |
 | Sources and uses | Shows what reaches the project, and what goes to costs. | GFOA |
 
 ## What can be checked later?
 
 | Records | Why it matters | Guidance |
 | --- | --- | --- |
-| Continuing disclosure: whether it applies, who files, by when, past compliance | Tells an analyst what to expect and from whom. | Rule 15c2-12, GFOA |
-| Financial reports: whose, which period, audited or not | Shows how current the financial information is. | GFOA, Rule 15c2-12 |
+| Continuing disclosure: whether it applies, who files, each party's deadline and reports, past compliance | Tells an analyst what to expect and from whom. | Rule 15c2-12, GFOA |
+| Financial reports: whose, which period, audited or not, accounting basis, auditor and opinion | Shows how current the financial information is. | GFOA, Rule 15c2-12 |
 
 ## Evidence and missing values
 
-Each fact cites a page or section, so a reader can check it. A companion links to the official statement on EMMA, the public record, and can also keep a copy beside it. A companion can also be attached at the back of the OS itself. The [examples](../examples/README.md) do both, so this repository is self-contained. Missing information is left out, never written as zero or "no". A companion can say why: not disclosed, not applicable, not yet available, not found, or conflicting sources.
+Each fact cites a page or section, so a reader can check it. A companion links to the official statement on EMMA, the public record, and can also keep a copy beside it. The [examples](../examples/README.md) do both, so this repository is self-contained. A companion can also be included in the OS itself, printed at the back or embedded in the PDF as an attached file. Missing information is left out, never written as zero or "no". A companion can say why: not disclosed, not applicable, not yet available, not found, or conflicting sources.
 
 ## Not yet included
 
@@ -73,7 +81,6 @@ These matter to analysts. They are left out of this draft because they need agre
 
 | Candidate | Open question |
 | --- | --- |
-| Who prepared the companion, when, and whether the issuer approved it | What should be required? |
 | Covenants (rate, additional bonds, reserve), default and remedies | How much can be structured without distorting legal terms? |
 | Tax base, collections, fund balance, debt burden, pensions | Which few figures, defined how, for tax-backed credits? |
 | Pledged revenue, coverage, customer concentration | Coverage definitions differ between indentures. |
@@ -81,8 +88,6 @@ These matter to analysts. They are left out of this draft because they need agre
 | Legal authority and voter approval; litigation; planned borrowing; green or social labels; investor contact | Which are worth structuring? |
 | Variable-rate and tender terms | Needs its own review. |
 | Open identifiers (LEI, FIGI) | Are they used enough to help? |
-
-One known limit: only one annual disclosure deadline can be structured per series. Where parties have different deadlines, as in Grapeview, they are described in text.
 
 ## Does better disclosure lower borrowing costs?
 

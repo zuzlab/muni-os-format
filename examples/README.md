@@ -11,7 +11,9 @@ These four examples use the [0.1.0 draft schema](../schema/0.1.0/companion.schem
 
 ## About these examples
 
-The project prepared these companions to test the draft. The issuers did not prepare, review or endorse them. Please report errors.
+The project prepared these companions to test the draft, and each records this in its `preparation` entry. The issuers did not prepare, review or endorse them. Please report errors.
+
+Carnegie Mellon University is the maintainer's home institution. Its 2013 bonds were chosen as a typical conduit financing; the university was not involved in preparing the example.
 
 Each example folder holds a copy of the official statement, so the repository is self-contained, and each companion also links to the public record on the MSRB's EMMA system. The statements are third-party documents: [Grapeview](https://emma.msrb.org/EA544669-EA424289-EA821289.pdf), [Carnegie Mellon](https://emma.msrb.org/EA506912-EA394854-EA791776.pdf), [WVU](https://emma.msrb.org/ES1014454-ES794283-ES1195634.pdf), and [Fleming County](https://emma.msrb.org/P11722267-P11323764-P11757175.pdf).
 

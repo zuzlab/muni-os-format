@@ -1,6 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not change or add to either, and is not an offer to sell or a solicitation of an offer to buy any security. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not amend either, and is not an offer to sell or a solicitation of an offer to buy any security. It is intended only to restate information in the official statement, but some entries summarize that information in different words. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "preparation": { "preparedBy": { "name": "Muni OS Format project", "role": "other" }, "revision": 1, "revisionDate": "2026-12-07", "issuerApproved": false },
   "document": {
     "kind": "final_os",
     "title": "Fleming County School District Finance Corporation School Building Revenue Bonds, Series of 2024",
@@ -29,6 +30,7 @@
   "entities": [
     { "id": "corporation", "legalName": "Fleming County School District Finance Corporation", "roles": ["issuer"], "state": "KY", "evidenceRefs": ["cover"] },
     { "id": "board", "legalName": "Fleming County Board of Education", "roles": ["obligated_person"], "state": "KY", "evidenceRefs": ["cover", "security"] },
+    { "id": "us-bank", "legalName": "US Bank Trust Company, National Association", "roles": ["deal_party"], "evidenceRefs": ["parties"] },
     { "id": "commission", "legalName": "Kentucky School Facilities Construction Commission", "roles": ["other"], "state": "KY", "evidenceRefs": ["commission", "state-support"] }
   ],
   "issues": [
@@ -51,8 +53,8 @@
       "dealParties": [
         { "name": "RSA Advisors, LLC", "role": "municipal_advisor", "evidenceRefs": ["parties"] },
         { "name": "Steptoe & Johnson PLLC", "role": "bond_counsel", "evidenceRefs": ["parties"] },
-        { "name": "US Bank Trust Company, National Association", "role": "paying_agent", "evidenceRefs": ["parties"] },
-        { "name": "US Bank Trust Company, National Association", "role": "registrar", "evidenceRefs": ["parties"] }
+        { "entityRef": "us-bank", "role": "paying_agent", "evidenceRefs": ["parties"] },
+        { "entityRef": "us-bank", "role": "registrar", "evidenceRefs": ["parties"] }
       ],
       "paymentTerms": {
         "firstInterestPayment": "2024-08-01", "interestAccrualStart": "2024-01-25",
@@ -63,7 +65,8 @@
         "coverage": "complete",
         "securities": [
           { "id": "term-2029", "maturityDate": "2029-02-01", "principalAmount": 60000, "principalDueAtMaturity": 13000, "principalStructure": "term", "couponType": "fixed", "couponRate": 3.25, "offeringPrice": 100, "offeringYield": 3.25, "evidenceRefs": ["sinking"] },
-          { "id": "term-2037", "maturityDate": "2037-02-01", "principalAmount": 125000, "principalDueAtMaturity": 18000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4, "offeringYield": 3.5, "evidenceRefs": ["sinking"] },
+          { "id": "term-2037", "maturityDate": "2037-02-01", "principalAmount": 125000, "principalDueAtMaturity": 18000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4, "offeringYield": 3.5, "evidenceRefs": ["sinking"],
+            "missing": { "offeringPrice": { "reason": "not_found", "note": "The cover states a yield of 3.500% for this maturity; no dollar price was located in the statement.", "evidenceRefs": ["cover"] } } },
           { "id": "term-2044", "maturityDate": "2044-02-01", "principalAmount": 145000, "principalDueAtMaturity": 23000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4, "offeringPrice": 100, "offeringYield": 4, "evidenceRefs": ["sinking"] }
         ],
         "evidenceRefs": ["cover"]
@@ -109,7 +112,7 @@
         }
       ],
       "ratings": [
-        { "agency": "Moody’s Investors Service", "grade": "A1", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "rating"] }
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "A1", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "rating"] }
       ],
       "creditSupport": [
         { "kind": "program_support", "providerRef": "commission", "coveredPaymentsAndTriggers": "The financing plan calls for Commission participation covering 100% of debt service. The agreement is limited to biennial budget periods and can be discontinued at the end of a biennium.", "evidenceRefs": ["state-support"] },
@@ -125,13 +128,10 @@
         "applicability": "exempt",
         "otherReportingTerms": "Bond counsel advised that the bonds are exempt from the undertaking requirement because the principal amount offered does not exceed $1 million.",
         "priorComplianceSummary": "The Corporation and Board report compliance in all material respects during the prior five years.",
+        "missing": { "annualSchedules": { "reason": "not_applicable", "evidenceRefs": ["disclosure"] } },
         "evidenceRefs": ["disclosure"]
       },
       "evidenceRefs": ["cover", "introduction", "terms"]
     }
-  ],
-  "missingValues": {
-    "/issues/0/continuingDisclosure/annualSchedule": { "reason": "not_applicable", "evidenceRefs": ["disclosure"] },
-    "/issues/0/maturitySchedule/securities/1/offeringPrice": { "reason": "not_found", "note": "The cover states a yield of 3.500% for this maturity; no dollar price was located in the statement.", "evidenceRefs": ["cover"] }
-  }
+  ]
 }

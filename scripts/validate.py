@@ -7,6 +7,7 @@
 Exit status is 0 when everything passes and 1 otherwise.
 """
 import copy
+import csv
 import json
 import sys
 from pathlib import Path
@@ -30,6 +31,11 @@ def load(path):
         return dict(pairs)
 
     return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=no_duplicates)
+
+
+def rating_agencies():
+    with open(ROOT / "codelists/rating-agencies.csv", newline="", encoding="utf-8") as file:
+        return {row["id"] for row in csv.DictReader(file)}
 
 
 def where(parts):
@@ -59,19 +65,31 @@ def evidence_refs(node, path=()):
             yield from evidence_refs(value, path + (index,))
 
 
-def resolve(record, pointer):
-    """Return (parent exists, target exists) for a JSON Pointer."""
-    parts = [p.replace("~1", "/").replace("~0", "~") for p in pointer.split("/")[1:]]
-    node = record
-    for position, part in enumerate(parts):
-        last = position == len(parts) - 1
-        if isinstance(node, dict) and part in node:
-            node = node[part]
-        elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
-            node = node[int(part)]
-        else:
-            return last and isinstance(node, dict), False
-    return True, True
+def missing_entries(node, path=()):
+    """Yield (location, object, key) for every entry in a "missing" object."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "missing" and isinstance(value, dict):
+                for name in value:
+                    yield where(path), node, name
+            else:
+                yield from missing_entries(value, path + (key,))
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from missing_entries(value, path + (index,))
+
+
+def property_names(schema):
+    """Every property name defined anywhere in the schema."""
+    names = set()
+    if isinstance(schema, dict):
+        names |= set(schema.get("properties", {}))
+        for value in schema.values():
+            names |= property_names(value)
+    elif isinstance(schema, list):
+        for value in schema:
+            names |= property_names(value)
+    return names
 
 
 def conformance_errors(record, folder):
@@ -108,7 +126,9 @@ def conformance_errors(record, folder):
             continue
         file = folder / source["path"]
         if not file.is_file():
-            errors.append(f"/sources/{source_id}: file '{source['path']}' not found")
+            # A companion copied out of the PDF that contains it may not have that PDF beside it.
+            if not source.get("includesCompanion"):
+                errors.append(f"/sources/{source_id}: file '{source['path']}' not found")
         elif file.suffix.lower() == ".pdf":
             try:
                 pages[source_id] = len(PdfReader(file).pages)
@@ -140,8 +160,13 @@ def conformance_errors(record, folder):
             known(ref, entity_ids, f"{at}/obligorRefs")
         for pledge in issue.get("pledges", []):
             known(pledge.get("entityRef"), entity_ids, f"{at}/pledges")
-        for ref in issue.get("continuingDisclosure", {}).get("responsibleEntityRefs", []):
+        disclosure = issue.get("continuingDisclosure", {})
+        for ref in disclosure.get("responsibleEntityRefs", []):
             known(ref, entity_ids, f"{at}/continuingDisclosure")
+        for schedule in disclosure.get("annualSchedules", []):
+            known(schedule["responsibleEntityRef"], entity_ids, f"{at}/continuingDisclosure/annualSchedules")
+        for party in issue.get("dealParties", []):
+            known(party.get("entityRef"), entity_ids, f"{at}/dealParties")
         for support in issue.get("creditSupport", []):
             known(support.get("providerRef"), entity_ids, f"{at}/creditSupport")
             for ref in support.get("securityRefs", []):
@@ -170,20 +195,23 @@ def conformance_errors(record, folder):
                 total(amounts + [security["principalDueAtMaturity"]], security["principalAmount"],
                       f"{at}: sinking fund plus final installment for '{ref}'")
 
+    agencies = rating_agencies()
     for number, issue in enumerate(record["issues"]):
         for rating in issue.get("ratings", []):
+            if rating["agencyId"] not in agencies:
+                errors.append(f"/issues/{number}/ratings: agencyId '{rating['agencyId']}' is not in codelists/rating-agencies.csv")
             targets = {"issuer": entity_ids, "issue": issue_ids, "security": security_ids}
             if rating.get("scope") in targets:
                 known(rating.get("targetRef"), targets[rating["scope"]], f"/issues/{number}/ratings")
     for report in record.get("financialReports", []):
         known(report["entityRef"], entity_ids, "/financialReports")
 
-    for pointer in record.get("missingValues", {}):
-        parent, target = resolve(record, pointer)
-        if target:
-            errors.append(f"/missingValues: '{pointer}' is listed as missing but is present")
-        elif not parent:
-            errors.append(f"/missingValues: '{pointer}' has no parent object in the record")
+    known_names = property_names(load(ROOT / f"schema/{record['schemaVersion']}/companion.schema.json"))
+    for location, owner, name in missing_entries(record):
+        if name in owner:
+            errors.append(f"{location}/missing: '{name}' is listed as missing but is present")
+        elif name not in known_names:
+            errors.append(f"{location}/missing: '{name}' is not a field in the schema")
 
     return errors
 
@@ -208,6 +236,11 @@ def self_test(path):
         "unknown field": lambda r: r.update(surprise=1),
         "missing issues": lambda r: r.pop("issues"),
         "missing notice": lambda r: r.pop("notice"),
+        "missing preparation": lambda r: r.pop("preparation"),
+        "missing value that is present": lambda r: first_security(r).update(missing={"couponRate": {"reason": "not_found"}}),
+        "missing value naming no field": lambda r: first_security(r).update(missing={"colour": {"reason": "not_found"}}),
+        "unresolved deal party": lambda r: r["issues"][0]["dealParties"][0].update(entityRef="nobody"),
+        "unknown rating agency": lambda r: r["issues"][0]["ratings"][0].update(agencyId="nobody"),
         "bad date": lambda r: first_security(r).update(maturityDate="02/01/2029"),
         "amount written as text": lambda r: first_security(r).update(principalAmount="60,000"),
         "missing evidence": lambda r: r["issues"][0].pop("evidenceRefs"),

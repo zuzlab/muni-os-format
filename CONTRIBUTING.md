@@ -16,13 +16,13 @@ We especially want to hear from people who issue, advise on, analyze, buy or und
 2. **Show a source.** Link to a public statement or filing and point to the page, table, or section. Label an illustrative example as synthetic.
 3. **Describe the proposed change.** If you can, say whether it applies to the document, the issue or series, or an individual security. Include units or a sample value if helpful. We can work out the JSON together.
 
-For real offerings, cite the source filing and the relevant location. Share materials you have permission to contribute. Contributions intentionally submitted for inclusion are covered by the [repository license](LICENSE), as described in its contribution terms.  Linking to information on [EMMA](https://emma.msrb.org/) is encouraged.
+For real offerings, cite the source filing and the relevant location. Share materials you have permission to contribute. Contributions intentionally submitted for inclusion are covered by the [repository license](LICENSE), as described in its contribution terms.
 
 ## Before a change is accepted
 
-GitHub automatically checks that the schema and examples are still syntactically valid. If the check fails, a maintainer can help. To run it yourself, see [validation](schema/README.md).
+GitHub automatically checks every proposed change. It confirms that the schema and examples still follow the format's rules, that every reference and page number points somewhere real, and that maturities add up to par. If the check fails, the maintainer can help. To run it yourself, see [validation](schema/README.md).
 
-For an example, link to the official statement on EMMA and, where possible, include a copy of the PDF beside the companion. Example companions need a `notice` saying the project, not the issuer, prepared them. Please don't contribute MSRB subscription feed files or other licensed datasets.
+For an example, link to the official statement on EMMA and, where possible, include a copy of the PDF beside the companion. Example companions need a `notice` and a `preparation` entry saying the project, not the issuer, prepared them. To add a rating agency, add a row to the [code list](codelists/README.md). Please don't contribute MSRB subscription feed files or other licensed datasets.
 
 ## Using GitHub
 
@@ -30,4 +30,4 @@ For an example, link to the official statement on EMMA and, where possible, incl
 - [Edit a file in your browser](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files) and propose the change in a pull request. Include the reason for the edit and link any related issue.
 - [GitHub's Hello World tutorial](https://docs.github.com/en/get-started/start-your-journey/hello-world) explains branches and pull requests without requiring a command line.
 
-See [Governance](GOVERNANCE.md) for how we consider changes and the [Code of conduct](CODE_OF_CONDUCT.md) for how we work together.
+Interested in helping maintain the project? See [Governance](GOVERNANCE.md#maintainers). See [Governance](GOVERNANCE.md) for how we consider changes and the [Code of conduct](CODE_OF_CONDUCT.md) for how we work together.

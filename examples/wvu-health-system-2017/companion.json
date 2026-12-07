@@ -1,6 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not change or add to either, and is not an offer to sell or a solicitation of an offer to buy any security. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not amend either, and is not an offer to sell or a solicitation of an offer to buy any security. It is intended only to restate information in the official statement, but some entries summarize that information in different words. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "preparation": { "preparedBy": { "name": "Muni OS Format project", "role": "other" }, "revision": 1, "revisionDate": "2026-12-07", "issuerApproved": false },
   "document": {
     "kind": "final_os",
     "title": "West Virginia Hospital Finance Authority Hospital Revenue Improvement Bonds (West Virginia University Health System Obligated Group) 2017 Series A",
@@ -106,8 +107,8 @@
         { "kind": "enterprise_revenue", "entityRef": "group", "pledgedSource": "Gross receipts of the Obligated Group members secure the 2017-1 Note under the Master Indenture.", "lienPriority": "parity", "collateralAndLimits": "On parity with the other non-subordinate obligations under the Master Indenture. The Deed of Trust also encumbers the CCMC Memorial Campus while the specified 2004 bonds remain outstanding.", "evidenceRefs": ["financing", "collateral"] }
       ],
       "ratings": [
-        { "agency": "Standard & Poor’s Ratings Services", "grade": "A", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] },
-        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] }
+        { "agencyId": "sp_global", "agency": "Standard & Poor’s Ratings Services", "grade": "A", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] },
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] }
       ],
       "tax": {
         "federalIncome": "exempt", "individualAmtPreference": false,
@@ -117,7 +118,7 @@
       },
       "continuingDisclosure": {
         "applicability": "applicable", "responsibleEntityRefs": ["agent"],
-        "annualSchedule": { "fiscalYearEnd": "12-31", "dueOffset": 150, "offsetUnit": "calendar_days", "firstPeriodEnd": "2016-12-31", "requiredReports": ["Annual financial information and operating data specified in Appendix E"] },
+        "annualSchedules": [{ "responsibleEntityRef": "agent", "fiscalYearEnd": "12-31", "dueOffset": 150, "offsetUnit": "calendar_days", "firstPeriodEnd": "2016-12-31", "requiredReports": ["Annual financial information and operating data specified in Appendix E"], "evidenceRefs": ["disclosure"] }],
         "otherReportingTerms": "Quarterly unaudited financial information and operating data within 60 days of quarter-end, and notices of specified events.",
         "priorComplianceSummary": "The group reports inconsistent coverage across system, group and division disclosures and reports that certain material events were posted for some but not all outstanding series.",
         "evidenceRefs": ["disclosure"]

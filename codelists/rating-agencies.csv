@@ -1,0 +1,6 @@
+id,name,also_known_as,added_in
+moodys,Moody's Investors Service,Moody's,0.1.0
+sp_global,S&P Global Ratings,Standard & Poor's; Standard & Poor's Ratings Services; S&P,0.1.0
+fitch,Fitch Ratings,Fitch,0.1.0
+kbra,Kroll Bond Rating Agency,KBRA; Kroll,0.1.0
+other,Other agency not on this list (record its printed name in the rating),,0.1.0

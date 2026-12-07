@@ -1,6 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not change or add to either, and is not an offer to sell or a solicitation of an offer to buy any security. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "notice": "Example prepared by the Muni OS Format project to test a draft standard. The issuer and other parties did not prepare, review or endorse it. This companion summarizes selected information from an official statement and is provided for convenience only. It is not the official statement or a legal document, does not amend either, and is not an offer to sell or a solicitation of an offer to buy any security. It is intended only to restate information in the official statement, but some entries summarize that information in different words. It may be incomplete or contain errors, and its accuracy and completeness are not guaranteed. If it differs from the official statement or the governing legal documents, those documents control. Investors should read the entire official statement before making an investment decision.",
+  "preparation": { "preparedBy": { "name": "Muni OS Format project", "role": "other" }, "revision": 1, "revisionDate": "2026-12-07", "issuerApproved": false },
   "document": {
     "kind": "final_os",
     "title": "Grapeview School District No. 54 Unlimited Tax General Obligation Bonds, 2013A (Tax-Exempt) and 2013B (Taxable)",
@@ -71,14 +72,18 @@
       },
       "pledges": [{ "kind": "unlimited_tax_go", "entityRef": "district", "pledgedSource": "Full faith, credit and resources of the District, including annual ad valorem taxes on all taxable property in the District without limit as to rate or amount.", "evidenceRefs": ["security"] }],
       "ratings": [
-        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
-        { "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
       ],
       "creditSupport": [{ "kind": "guarantee", "providerRef": "state", "coveredPaymentsAndTriggers": "The Washington State School District Credit Enhancement Program guarantees scheduled principal and interest when due, backed by the full faith, credit and taxing power of the State.", "evidenceRefs": ["security", "state-guarantee"] }],
       "tax": { "federalIncome": "exempt", "individualAmtPreference": false, "bankQualified": true, "corporateAmtNotes": "The opinion states that interest is included in adjusted current earnings for corporate alternative minimum tax under then-existing law.", "evidenceRefs": ["cover"] },
       "continuingDisclosure": {
         "applicability": "applicable", "responsibleEntityRefs": ["district", "state"],
-        "otherReportingTerms": "The District provides annual financial statements, debt data, assessed values and tax information by the last day of the ninth month after its fiscal year ends, and notices of listed events within ten business days. The State has a separate seven-month deadline for its annual financial statements and financial and operating information.",
+        "annualSchedules": [
+          { "responsibleEntityRef": "district", "fiscalYearEnd": "08-31", "dueOffset": 9, "offsetUnit": "months", "firstPeriodEnd": "2013-08-31", "requiredReports": ["Annual financial statements (may be unaudited)", "Authorized, issued and outstanding general obligation debt", "Assessed value of taxable property", "Tax levy rates and amounts, and percentage collected"], "evidenceRefs": ["district-disclosure"] },
+          { "responsibleEntityRef": "state", "dueOffset": 7, "offsetUnit": "months", "requiredReports": ["Audited financial statements", "Financial and operating information of the type in the State's most recent general obligation official statement"], "evidenceRefs": ["state-disclosure"] }
+        ],
+        "otherReportingTerms": "The District's deadline is the last day of the ninth month after its fiscal year ends. The District gives notice of listed events within ten business days.",
         "evidenceRefs": ["district-disclosure", "state-disclosure"]
       },
       "sourcesAndUses": [
@@ -122,14 +127,18 @@
       },
       "pledges": [{ "kind": "unlimited_tax_go", "entityRef": "district", "pledgedSource": "Full faith, credit and resources of the District, including annual ad valorem taxes on all taxable property in the District without limit as to rate or amount.", "evidenceRefs": ["security"] }],
       "ratings": [
-        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
-        { "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
+        { "agencyId": "moodys", "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
       ],
       "creditSupport": [{ "kind": "guarantee", "providerRef": "state", "coveredPaymentsAndTriggers": "The Washington State School District Credit Enhancement Program guarantees scheduled principal and interest when due, backed by the full faith, credit and taxing power of the State.", "evidenceRefs": ["security", "state-guarantee"] }],
       "tax": { "federalIncome": "taxable", "evidenceRefs": ["cover"] },
       "continuingDisclosure": {
         "applicability": "applicable", "responsibleEntityRefs": ["district", "state"],
-        "otherReportingTerms": "The District provides annual financial statements, debt data, assessed values and tax information by the last day of the ninth month after its fiscal year ends, and notices of listed events within ten business days. The State has a separate seven-month deadline for its annual financial statements and financial and operating information.",
+        "annualSchedules": [
+          { "responsibleEntityRef": "district", "fiscalYearEnd": "08-31", "dueOffset": 9, "offsetUnit": "months", "firstPeriodEnd": "2013-08-31", "requiredReports": ["Annual financial statements (may be unaudited)", "Authorized, issued and outstanding general obligation debt", "Assessed value of taxable property", "Tax levy rates and amounts, and percentage collected"], "evidenceRefs": ["district-disclosure"] },
+          { "responsibleEntityRef": "state", "dueOffset": 7, "offsetUnit": "months", "requiredReports": ["Audited financial statements", "Financial and operating information of the type in the State's most recent general obligation official statement"], "evidenceRefs": ["state-disclosure"] }
+        ],
+        "otherReportingTerms": "The District's deadline is the last day of the ninth month after its fiscal year ends. The District gives notice of listed events within ten business days.",
         "evidenceRefs": ["district-disclosure", "state-disclosure"]
       },
       "sourcesAndUses": [
