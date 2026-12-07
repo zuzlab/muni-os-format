@@ -15,8 +15,14 @@ For example, one maturity of the [Grapeview School District bonds](examples/READ
 appears in the companion as:
 
 ```json
-{ "id": "serial-2019", "maturityDate": "2019-12-01", "principalAmount": 220000,
-  "couponRate": 3, "offeringPrice": 104.247, "offeringYield": 2.28 }
+{
+  "id": "serial-2019",
+  "principalAmount": 220000,
+  "maturityDate": "2019-12-01",
+  "couponRate": 3,
+  "offeringPrice": 104.247,
+  "offeringYield": 2.28
+}
 ```
 
 ## Who is it for?
