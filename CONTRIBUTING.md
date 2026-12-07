@@ -1,6 +1,6 @@
 # Contributing to the Muni OS Format
 
-Contributers should have Municipal finance experience, whether as an issuer, an analyst, an investor, an underwriter, etc.  You can help by naming a question that takes too long to answer, pointing to an offering that doesn't fit a proposed definition, or helping write a clearer example.
+We especially want to hear from people who issue, advise on, analyze, buy or underwrite municipal bonds. No programming is needed. You can help by naming a question that takes too long to answer, pointing to an offering that doesn't fit a proposed definition, or helping write a clearer example.
 
 ## Pick a way to contribute
 
@@ -17,6 +17,12 @@ Contributers should have Municipal finance experience, whether as an issuer, an 
 3. **Describe the proposed change.** If you can, say whether it applies to the document, the issue or series, or an individual security. Include units or a sample value if helpful. We can work out the JSON together.
 
 For real offerings, cite the source filing and the relevant location. Share materials you have permission to contribute. Contributions intentionally submitted for inclusion are covered by the [repository license](LICENSE), as described in its contribution terms.  Linking to information on [EMMA](https://emma.msrb.org/) is encouraged.
+
+## Before a change is accepted
+
+GitHub automatically checks that the schema and examples are still syntactically valid. If the check fails, a maintainer can help. To run it yourself, see [validation](schema/README.md).
+
+For an example, link to the official statement on EMMA and, where possible, include a copy of the PDF beside the companion. Example companions need a `notice` saying the project, not the issuer, prepared them. Please don't contribute MSRB subscription feed files or other licensed datasets.
 
 ## Using GitHub
 

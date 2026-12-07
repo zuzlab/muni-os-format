@@ -8,6 +8,6 @@ We welcome people with different backgrounds, roles, and levels of experience. T
 
 ## Reporting and response
 
-Report conduct concerns privately to a project maintainer rather than in a public issue. If the concern involves a maintainer, contact another maintainer where available. Include what happened and links or dates if you have them. Maintainers will handle reports discreetly and may remove content, ask someone to stop, or restrict participation as appropriate.
+Report conduct concerns privately to the maintainer, Seth Goldstein, rather than in a public issue. Include what happened and links or dates if you have them. The maintainer will handle reports discreetly and may remove content, ask someone to stop, or restrict participation as appropriate.
 
 **Private reporting contact:** To be added before public launch.

@@ -4,12 +4,16 @@
   "description": "Draft format for source-backed facts about a U.S. municipal offering. Monetary amounts are USD, rates are percentage points, and prices are per 100 of par.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "document", "sources", "evidence", "entities", "issues"],
+  "required": ["schemaVersion", "notice", "document", "sources", "evidence", "entities", "issues"],
   "properties": {
     "schemaVersion": { "const": "0.1.0" },
     "schemaUrl": {
       "type": "string", "format": "uri",
       "description": "Optional URL for finding the schema matching schemaVersion. May point to the schema file or its repository file view. Does not select or override the validation schema."
+    },
+    "notice": {
+      "$ref": "#/$defs/text",
+      "description": "Statement that the companion is a summary and that the official statement and legal documents control."
     },
     "document": { "$ref": "#/$defs/document" },
     "sources": {

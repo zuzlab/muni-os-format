@@ -1,31 +1,63 @@
 # Municipal Official Statement Format (Muni OS Format)
 
-A common format for describing, reading, and comparing municipal bond terms without parsing PDFs.
+A common way to publish the key terms of a municipal bond so that people and software can read and compare them without retyping them from a PDF.
 
-The Municipal Official Statement Format (Muni OS Format) is an open format for publishing a machine-readable companion to a U.S. municipal bond official statement (OS). The companion lets issuers, municipal advisors, analysts, and software developers verify key terms against the original filing.
+**Status: 0.1.0 draft.** We are looking for comments from people who work in municipal finance.
 
-**Status: 0.1.0 draft.** The format describes who repays the bonds, what backs repayment, when principal and interest are due, and which securities can be redeemed early. A companion is designed to be published alongside the filing. It distinguishes preliminary from final terms and supports a single filing covering multiple series.
+## What is it?
+
+A **companion** is a small data file published alongside an official statement (OS), or attached at the back of it. It records who repays the bonds, what backs repayment, when principal and interest are due, and when bonds can be redeemed early. Each fact points back to the page where the OS says it. Both people and software can read it.
+
+For example, one maturity of the [Grapeview School District bonds](examples/README.md):
+
+> $220,000 due December 1, 2019, with a 3% coupon, offered at a price of 104.247 to yield 2.28%.
+
+appears in the companion as:
+
+```json
+{ "id": "serial-2019", "maturityDate": "2019-12-01", "principalAmount": 220000,
+  "couponRate": 3, "offeringPrice": 104.247, "offeringYield": 2.28 }
+```
+
+## Who is it for?
+
+- **Issuers and municipal advisors** who want their terms read accurately. See [For issuers](docs/for-issuers.md).
+- **Analysts and investors** who compare offerings.
+- **Software developers** who build tools for either group.
+
+We hope a companion will make official statements easier to analyze, and so more accessible to investors. That may help investors price bonds and lower borrowing costs. Neither effect has been tested for this format.
+
+## What it is not
+
+- It does **not** replace the official statement or the legal documents. If they differ, those documents govern. This is so even when the companion is printed at the back of the official statement. Every companion carries a [notice](docs/for-issuers.md#the-notice) saying so.
+- It is **not** a regulatory filing, and using it does not satisfy any disclosure obligation.
+- It is not affiliated with or endorsed by the MSRB, the SEC, or any other organization named in these pages.
+
+Separately, the federal Financial Data Transparency Act of 2022 [directs the SEC to adopt data standards](https://www.nabl.org/resources/fdta) for information submitted to the MSRB. The [joint standards](https://www.sec.gov/newsroom/press-releases/2026-53-sec-establishes-joint-data-standards-required-under-financial-data-transparency-act-2022) those build on were adopted in 2026. This project is independent of that rulemaking.
 
 ## Start here
 
 | Page | What you'll find |
 | --- | --- |
-| [Specification](spec/README.md) | How to write and interpret a 0.1.0 companion. |
-| [JSON Schema](schema/README.md) | The machine-readable definition and how to validate a record. |
-| [Examples](examples/README.md) | Four worked companions with links to the original filings. |
+| [Field guide](docs/field-guide.md) | What a companion records, and why. No technical background needed. |
+| [Examples](examples/README.md) | Four worked companions with their original statements. |
+| [For issuers](docs/for-issuers.md) | Who prepares, checks and publishes a companion. |
+| [Glossary](docs/glossary.md) | Plain-language meanings of the technical words used here. |
+| [Specification](spec/README.md) | The detailed rules for writing and reading a companion. |
+| [JSON Schema and validation](schema/README.md) | The machine-readable definition and how to check a file against it. |
 | [Contributing](CONTRIBUTING.md) | How to suggest a field, share an example, or edit a page. |
 | [Governance](GOVERNANCE.md) | How changes are discussed, reviewed, and published. |
 | [Code of conduct](CODE_OF_CONDUCT.md) | What contributors can expect of each other. |
-| [Standards that informed this project](docs/precedents.md) | Models for the repository layout and contribution process. |
 
-## Help shape the first draft
+## Tell us what's missing
 
-Start with one public official statement and one question you would want to answer from it. Open an issue in this repository and point us to the page or section that contains the answer. A plain-language suggestion is enough. If you're new to the platform, see [Getting started with GitHub](https://docs.github.com/en/get-started).
+Start with one public official statement and one question you would want to answer from it. Point us to the page that contains the answer. A plain-language note is enough.
 
-Original project materials are licensed under the [Apache License, Version 2.0](LICENSE). Source filings and other third-party materials retain their own terms.
+- **On GitHub:** open an issue (this needs a free account; see [Getting started with GitHub](https://docs.github.com/en/get-started)).
+- **By email:** address to be added before public launch.
 
-If you use or adapt the Muni OS Format, we’d appreciate a link back to this repository so others can find the specification and join the discussion.
+## License and acknowledgments
 
-## Acknowledgments
+Original project materials are licensed under the [Apache License, Version 2.0](LICENSE). Source filings and other third-party materials retain their own terms. If you use or adapt the format, we'd appreciate a link back to this repository.
 
-The Open Contracting Data Standard, Open Referral, the General Transit Feed Specification (GTFS), and the FINOS Common Domain Model informed how we organize the specification and invite people to propose, review, and test changes. See [repository and governance precedents](docs/precedents.md) for links to the source projects and the practices we adopted from each.
+The Open Contracting Data Standard, Open Referral, GTFS, and the FINOS Common Domain Model informed how we organize the project. See [precedents](docs/precedents.md).

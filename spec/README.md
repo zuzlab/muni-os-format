@@ -7,6 +7,7 @@ A companion is a JSON record of selected facts as reported in one U.S. municipal
 | Required field | Meaning |
 | --- | --- |
 | `schemaVersion` | `"0.1.0"` for this draft. This is the format version, not the revision of the filing. |
+| `notice` | Plain-language statement of what the companion is and that the official statement controls. Required; the [suggested wording](../docs/for-issuers.md#the-notice) can be replaced on counsel's advice. |
 | `document` | The primary filing: type, title, source and evidence. Record the statement date, posting date, filing IDs and known related filings separately. A preliminary statement and its final version can each have their own companion. |
 | `sources` | Map of local source IDs to source files or URLs. Resolve `path` relative to the directory containing the companion. When both are supplied, `path` and `url` identify the same source. |
 | `evidence` | Map of local evidence IDs to locators within sources. Each locator's `sourceId` is a key in `sources`. |
@@ -18,6 +19,8 @@ An optional `schemaUrl` gives readers an absolute URL where they can find the sc
 Use `issuerRef`, `obligorRefs`, `entityRef`, `providerRef` and `responsibleEntityRefs` to refer to IDs in `entities`. `obligorRefs` identifies parties primarily responsible for repayment; a separate contingent guarantee belongs under `creditSupport`. A conduit issue may have both a pledge of loan payments to the trustee and an underlying pledge securing those payments. Record those separately. A rating's `targetRef`, if supplied, refers to an entity, issue or security ID according to its `scope`.
 
 `financialReports` can point to a specific audit or unaudited report and period. Use `sourcesAndUses` for component lines, retaining the source labels and signs. Exclude subtotals and avoid listing a cost twice when it is included in a broader line. Financial or operating observations and comprehensive refunding, variable-rate and tender terms are outside this draft.
+
+A companion can be a separate file or attached at the back of the official statement. When attached, print the notice above the data, include the data as selectable text, and give the OS file name as the source `path`.
 
 ## Dates, amounts, and missing values
 
@@ -35,11 +38,11 @@ Use `issuerRef`, `obligorRefs`, `entityRef`, `providerRef` and `responsibleEntit
 
 ## Evidence
 
-`evidenceRefs` lists keys in the top-level `evidence` object. Cite the field's enclosing object or the table when its rows all share a locator; a security can cite additional evidence for its own terms. For a PDF, `pdfPageStart` and `pdfPageEnd` are 1-based, inclusive positions in the original PDF, counting cover pages. `printedPageLabel` and `section` can help a reader find the passage. For XML, give a path readable with the source file's namespace bindings; the examples use unprefixed element names relative to the feed's default namespace and predicates when needed to distinguish elements.
+`evidenceRefs` lists keys in the top-level `evidence` object. Cite the field's enclosing object or the table when its rows all share a locator; a security can cite additional evidence for its own terms. For a PDF, `pdfPageStart` and `pdfPageEnd` are 1-based, inclusive positions in the original PDF, counting cover pages. `printedPageLabel` and `section` can help a reader find the passage. For XML, give a path readable with the source file's namespace bindings; use unprefixed element names relative to the feed's default namespace and predicates when needed to distinguish elements.
 
 ## Conformance checks
 
-In addition to [schema validation](../schema/README.md), check that:
+The [validation script](../schema/README.md) runs the schema and the mechanical parts of these checks. Reviewing XML paths and cited passages remains manual. In addition to schema validation, check that:
 
 1. Entity and issue IDs are unique within the companion, and security IDs are unique within each issue. All references resolve in their intended scope. Each missing-value pointer names an omitted optional property.
 2. PDF page ranges are ordered and within the source document. XML paths identify the relevant element or group of elements. Review the cited passages against the recorded facts, especially the scope of calls, tax opinions and rating assignments.
