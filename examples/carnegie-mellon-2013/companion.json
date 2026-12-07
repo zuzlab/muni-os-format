@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "0.1.0",
+  "document": {
+    "kind": "final_os",
+    "title": "Allegheny County Higher Education Building Authority Carnegie Mellon University Revenue Bonds, Series of 2013",
+    "sourceId": "os",
+    "statementDate": "2013-01-29",
+    "evidenceRefs": ["cover"]
+  },
+  "sources": {
+    "os": { "kind": "official_statement_pdf", "path": "EA791776.pdf", "url": "https://emma.msrb.org/EA506912-EA394854-EA791776.pdf" }
+  },
+  "evidence": {
+    "cover": { "sourceId": "os", "pdfPageStart": 1, "section": "Cover" },
+    "maturities": { "sourceId": "os", "pdfPageStart": 2, "section": "Inside cover; maturity and pricing table" },
+    "loan": { "sourceId": "os", "pdfPageStart": 7, "section": "Introduction" },
+    "funding": { "sourceId": "os", "pdfPageStart": 8, "section": "Estimated Sources and Uses of Funds" },
+    "calls": { "sourceId": "os", "pdfPageStart": 11, "printedPageLabel": "5", "section": "Redemption" },
+    "disclosure": { "sourceId": "os", "pdfPageStart": 19, "section": "Continuing Disclosure" },
+    "underwriting": { "sourceId": "os", "pdfPageStart": 23, "section": "Underwriting" },
+    "rating": { "sourceId": "os", "pdfPageStart": 24, "section": "Rating" },
+    "audit": { "sourceId": "os", "pdfPageStart": 83, "section": "Appendix B – Report of Independent Auditors" }
+  },
+  "entities": [
+    { "id": "authority", "legalName": "Allegheny County Higher Education Building Authority", "roles": ["issuer"], "entityType": "authority", "state": "PA", "evidenceRefs": ["cover", "loan"] },
+    { "id": "university", "legalName": "Carnegie Mellon University", "roles": ["conduit_borrower", "obligated_person"], "entityType": "nonprofit", "state": "PA", "evidenceRefs": ["cover", "loan", "disclosure"] }
+  ],
+  "issues": [
+    {
+      "id": "series-2013",
+      "issuerRef": "authority",
+      "obligorRefs": ["university"],
+      "title": "Carnegie Mellon University Revenue Bonds, Series of 2013",
+      "seriesLabel": "Series of 2013",
+      "instrument": "bond",
+      "sector": "higher_education",
+      "purposeTypes": ["new_money"],
+      "purposeSummary": "Finance part of the construction, furnishing and equipping of the Nano/Bio/Energy Technologies Building and related improvements, and pay issuance costs.",
+      "parAmount": 52250000,
+      "termsStatus": "final",
+      "datedDateBasis": "date_of_delivery",
+      "closing": { "date": "2013-02-14", "status": "expected", "evidenceRefs": ["cover"] },
+      "dealParties": [
+        { "name": "Merrill Lynch, Pierce, Fenner & Smith Incorporated", "role": "lead_underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "J.P. Morgan Securities, LLC", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "PNC Capital Markets LLC", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Buchanan Ingersoll & Rooney PC", "role": "bond_counsel", "evidenceRefs": ["cover"] },
+        { "name": "The Bank of New York Mellon Trust Company, N.A.", "role": "trustee", "evidenceRefs": ["cover"] }
+      ],
+      "paymentTerms": {
+        "firstInterestPayment": "2013-09-01", "frequency": "semiannual", "scheduleText": "March 1 and September 1.",
+        "minimumDenomination": 5000, "denominationIncrement": 5000, "evidenceRefs": ["cover"]
+      },
+      "maturitySchedule": {
+        "coverage": "complete",
+        "securities": [
+          { "id": "m-2021", "maturityDate": "2021-03-01", "principalAmount": 10000000, "couponType": "fixed", "couponRate": 5, "offeringPrice": 125.147, "offeringYield": 1.65 },
+          { "id": "m-2028", "maturityDate": "2028-03-01", "principalAmount": 22250000, "couponType": "fixed", "couponRate": 5, "offeringPrice": 122.288, "offeringYield": 2.48, "yieldBasis": "to_call", "yieldToDate": "2023-03-01" },
+          { "id": "m-2043", "maturityDate": "2043-03-01", "principalAmount": 20000000, "couponType": "fixed", "couponRate": 4, "offeringPrice": 104.031, "offeringYield": 3.52, "yieldBasis": "to_call", "yieldToDate": "2023-03-01" }
+        ],
+        "evidenceRefs": ["maturities"]
+      },
+      "redemption": {
+        "optionalCall": true,
+        "provisions": [
+          { "kind": "optional", "securityRefs": ["m-2028", "m-2043"], "earliestDate": "2023-03-01", "price": 100, "plusAccruedInterest": true, "noticeMinDays": 30, "noticeMaxDays": 60, "evidenceRefs": ["calls"] },
+          { "kind": "extraordinary", "price": 100, "plusAccruedInterest": true, "noticeMinDays": 30, "noticeMaxDays": 60, "triggerOrFormula": "Damage, destruction, condemnation or conveyance in lieu of condemnation of bond-financed facilities, if the University elects not to rebuild. Redemption is limited to available net insurance or condemnation proceeds.", "evidenceRefs": ["calls"] }
+        ],
+        "evidenceRefs": ["calls"]
+      },
+      "pledges": [
+        { "kind": "conduit_loan_payments", "entityRef": "university", "pledgedSource": "University loan payments assigned to the Trustee and amounts in the Indenture funds and accounts other than the Rebate Fund.", "collateralAndLimits": "Limited obligations of the Authority; no general credit or taxing power of the County or Commonwealth is pledged.", "evidenceRefs": ["cover", "loan"] }
+      ],
+      "ratings": [
+        { "agency": "Standard & Poor’s", "grade": "AA-", "status": "assigned", "scope": "issue", "outlook": "stable", "evidenceRefs": ["cover", "rating"] }
+      ],
+      "tax": {
+        "federalIncome": "exempt", "individualAmtPreference": false,
+        "corporateAmtNotes": "Under then-existing law, interest is taken into account in adjusted current earnings for alternative minimum tax for certain corporations.",
+        "stateLocalTreatment": [{ "jurisdiction": "Pennsylvania", "treatment": "exempt", "conditions": "Interest is exempt from personal income and corporate net income taxes; the bonds are exempt from personal property taxes." }],
+        "evidenceRefs": ["cover"]
+      },
+      "continuingDisclosure": {
+        "applicability": "applicable", "responsibleEntityRefs": ["university"],
+        "annualSchedule": { "fiscalYearEnd": "06-30", "dueOffset": 180, "offsetUnit": "calendar_days", "firstPeriodEnd": "2013-06-30", "requiredReports": ["Annual financial information and operating data specified in Appendix E"] },
+        "otherReportingTerms": "Provide notices of specified material events through EMMA.",
+        "priorComplianceSummary": "The University reports two late filings of annual financial statements and three late filings of financial and operating data for the 2008–2012 period.",
+        "evidenceRefs": ["disclosure"]
+      },
+      "sourcesAndUses": [
+        { "side": "source", "category": "bond_par", "label": "Par amount of the Bonds", "amount": 52250000, "status": "estimated", "evidenceRefs": ["funding"] },
+        { "side": "source", "category": "premium", "label": "Net Original Issue Premium", "amount": 8279980, "status": "estimated", "evidenceRefs": ["funding"] },
+        { "side": "use", "category": "project", "label": "Deposits to Construction Fund", "amount": 60000000, "status": "estimated", "evidenceRefs": ["funding"] },
+        { "side": "use", "category": "issuance_cost", "label": "Costs of Issuance", "amount": 529980, "status": "estimated", "evidenceRefs": ["funding"] }
+      ],
+      "evidenceRefs": ["cover", "loan", "funding"]
+    }
+  ],
+  "financialReports": [
+    { "entityRef": "university", "title": "Carnegie Mellon University and Subsidiaries – Consolidated Financial Statements", "periodEnd": "2012-06-30", "auditStatus": "audited", "evidenceRefs": ["audit"] }
+  ]
+}

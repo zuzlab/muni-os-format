@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "0.1.0",
+  "document": {
+    "kind": "final_os",
+    "title": "West Virginia Hospital Finance Authority Hospital Revenue Improvement Bonds (West Virginia University Health System Obligated Group) 2017 Series A",
+    "sourceId": "os", "statementDate": "2017-03-08", "evidenceRefs": ["cover"]
+  },
+  "sources": {
+    "os": { "kind": "official_statement_pdf", "path": "ES1195634.pdf", "url": "https://emma.msrb.org/ES1014454-ES794283-ES1195634.pdf" }
+  },
+  "evidence": {
+    "cover": { "sourceId": "os", "pdfPageStart": 1, "section": "Cover" },
+    "maturities": { "sourceId": "os", "pdfPageStart": 2, "section": "Maturities, Amounts, Interest Rates, Prices, Yields & CUSIPs" },
+    "project": { "sourceId": "os", "pdfPageStart": 8, "section": "Introduction – The 2017 A Bonds" },
+    "trust-estate": { "sourceId": "os", "pdfPageStart": 8, "pdfPageEnd": 9, "section": "Introduction – Documents" },
+    "financing": { "sourceId": "os", "pdfPageStart": 12, "section": "Plan of Financing – Sources and Uses of Funds" },
+    "terms": { "sourceId": "os", "pdfPageStart": 13, "section": "General Description" },
+    "calls": { "sourceId": "os", "pdfPageStart": 13, "section": "Optional Redemption; Mandatory Redemption" },
+    "contingent-calls": { "sourceId": "os", "pdfPageStart": 14, "section": "Mandatory Redemption (continued); Optional Redemption from Sale or Insurance and Condemnation Proceeds" },
+    "notice": { "sourceId": "os", "pdfPageStart": 14, "pdfPageEnd": 15, "section": "Notice of Redemption" },
+    "collateral": { "sourceId": "os", "pdfPageStart": 16, "pdfPageEnd": 18, "section": "Security and Sources of Payment for the 2017 A Bonds" },
+    "ratings": { "sourceId": "os", "pdfPageStart": 86, "section": "Bond Ratings" },
+    "underwriting": { "sourceId": "os", "pdfPageStart": 87, "section": "Underwriting" },
+    "disclosure": { "sourceId": "os", "pdfPageStart": 89, "section": "Continuing Disclosure" },
+    "audit": { "sourceId": "os", "pdfPageStart": 161, "section": "Appendix B – Independent Auditors’ Report, December 31, 2015 and 2014 statements" }
+  },
+  "entities": [
+    { "id": "authority", "legalName": "West Virginia Hospital Finance Authority", "roles": ["issuer"], "entityType": "authority", "state": "WV", "evidenceRefs": ["cover"] },
+    { "id": "group", "legalName": "West Virginia University Health System Obligated Group", "roles": ["obligated_group", "obligated_person"], "evidenceRefs": ["cover", "collateral"] },
+    { "id": "agent", "legalName": "West Virginia United Health System, Inc.", "roles": ["conduit_borrower", "obligated_group_agent", "obligated_person"], "evidenceRefs": ["cover", "trust-estate", "collateral", "disclosure"] }
+  ],
+  "issues": [
+    {
+      "id": "series-2017a", "issuerRef": "authority", "obligorRefs": ["group"],
+      "title": "Hospital Revenue Improvement Bonds (West Virginia University Health System Obligated Group) 2017 Series A",
+      "seriesLabel": "2017 Series A", "instrument": "bond", "sector": "health_care",
+      "purposeTypes": ["new_money"],
+      "purposeSummary": "Complete and equip the SouthEast Tower; construct and equip the Heart and Vascular Institute; improve other space at J.W. Ruby Memorial Hospital; acquire, construct and equip UHC's Outpatient Ambulatory Center; and pay issuance costs.",
+      "parAmount": 185320000, "termsStatus": "final", "datedDateBasis": "date_of_delivery",
+      "closing": { "date": "2017-03-22", "status": "expected", "evidenceRefs": ["cover"] },
+      "dealParties": [
+        { "name": "Merrill Lynch, Pierce, Fenner & Smith Incorporated", "role": "lead_underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Wells Fargo Bank, National Association", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Fifth Third Securities", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "TD Securities (USA) LLC", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Spilman Thomas & Battle, PLLC", "role": "bond_counsel", "evidenceRefs": ["cover"] },
+        { "name": "The Bank of New York Mellon", "role": "trustee", "evidenceRefs": ["cover"] }
+      ],
+      "paymentTerms": {
+        "firstInterestPayment": "2017-06-01", "frequency": "semiannual", "scheduleText": "June 1 and December 1.",
+        "minimumDenomination": 5000, "denominationIncrement": 5000, "evidenceRefs": ["cover", "terms"]
+      },
+      "maturitySchedule": {
+        "coverage": "complete",
+        "securities": [
+          { "id": "serial-2027", "maturityDate": "2027-06-01", "principalAmount": 1245000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 114.327, "offeringYield": 3.33 },
+          { "id": "serial-2028", "maturityDate": "2028-06-01", "principalAmount": 1445000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 113.310, "offeringYield": 3.44, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2029", "maturityDate": "2029-06-01", "principalAmount": 1410000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 3.375, "offeringPrice": 98.179, "offeringYield": 3.56 },
+          { "id": "serial-2030", "maturityDate": "2030-06-01", "principalAmount": 1350000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 111.669, "offeringYield": 3.62, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2031", "maturityDate": "2031-06-01", "principalAmount": 5155000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 111.218, "offeringYield": 3.67, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2032", "maturityDate": "2032-06-01", "principalAmount": 5135000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 110.501, "offeringYield": 3.75, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2033", "maturityDate": "2033-06-01", "principalAmount": 5175000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 109.790, "offeringYield": 3.83, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2034", "maturityDate": "2034-06-01", "principalAmount": 5845000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 109.084, "offeringYield": 3.91, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2035", "maturityDate": "2035-06-01", "principalAmount": 6595000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 108.646, "offeringYield": 3.96, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2036", "maturityDate": "2036-06-01", "principalAmount": 6275000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 108.210, "offeringYield": 4.01, "yieldBasis": "to_call", "yieldToDate": "2027-06-01" },
+          { "id": "serial-2037", "maturityDate": "2037-06-01", "principalAmount": 6505000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4, "offeringPrice": 97.957, "offeringYield": 4.15 },
+          { "id": "term-2042", "maturityDate": "2042-06-01", "principalAmount": 31665000, "principalDueAtMaturity": 5265000, "principalStructure": "term", "couponType": "fixed", "couponRate": 5, "offeringPrice": 107.516, "offeringYield": 4.09, "yieldBasis": "to_call", "yieldToDate": "2027-06-01", "evidenceRefs": ["calls"] },
+          { "id": "term-2047a", "maturityDate": "2047-06-01", "principalAmount": 57515000, "principalDueAtMaturity": 17355000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4.25, "offeringPrice": 97.501, "offeringYield": 4.4, "evidenceRefs": ["calls"] },
+          { "id": "term-2047b", "maturityDate": "2047-06-01", "principalAmount": 50005000, "principalDueAtMaturity": 16235000, "principalStructure": "term", "couponType": "fixed", "couponRate": 5, "offeringPrice": 107.085, "offeringYield": 4.14, "yieldBasis": "to_call", "yieldToDate": "2027-06-01", "evidenceRefs": ["contingent-calls"] }
+        ],
+        "evidenceRefs": ["maturities"]
+      },
+      "redemption": {
+        "optionalCall": true,
+        "provisions": [
+          { "kind": "optional", "earliestDate": "2027-06-01", "price": 100, "plusAccruedInterest": true, "noticeMinDays": 20, "noticeMaxDays": 60, "evidenceRefs": ["calls", "notice"] },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2042"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2038-06-01", "principal": 6715000 }, { "date": "2039-06-01", "principal": 6975000 },
+              { "date": "2040-06-01", "principal": 5730000 }, { "date": "2041-06-01", "principal": 6980000 }
+            ], "evidenceRefs": ["calls"]
+          },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2047a"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2043-06-01", "principal": 3685000 }, { "date": "2044-06-01", "principal": 3860000 },
+              { "date": "2045-06-01", "principal": 15970000 }, { "date": "2046-06-01", "principal": 16645000 }
+            ], "evidenceRefs": ["calls"]
+          },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2047b"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2043-06-01", "principal": 1815000 }, { "date": "2044-06-01", "principal": 1865000 },
+              { "date": "2045-06-01", "principal": 14660000 }, { "date": "2046-06-01", "principal": 15430000 }
+            ], "evidenceRefs": ["calls", "contingent-calls"]
+          },
+          { "kind": "extraordinary", "price": 100, "plusAccruedInterest": true, "triggerOrFormula": "Disposition of bond-financed property to an unrelated party following a determination that continued operation is not financially feasible or is otherwise disadvantageous, and delivery of the specified bond counsel opinion on federal tax treatment.", "evidenceRefs": ["contingent-calls"] },
+          { "kind": "extraordinary", "price": 100, "plusAccruedInterest": true, "triggerOrFormula": "From insurance or condemnation proceeds for Obligated Group hospital facilities required to be deposited into the Special Redemption Account.", "evidenceRefs": ["calls", "contingent-calls"] }
+        ],
+        "evidenceRefs": ["calls", "contingent-calls", "notice"]
+      },
+      "pledges": [
+        { "kind": "conduit_loan_payments", "entityRef": "group", "pledgedSource": "Trust Estate under the Bond Indenture, including amounts payable under the 2017-1 Note and assigned rights under the Loan Agreement.", "collateralAndLimits": "The bonds are special limited obligations of the Authority; no state or local taxing power is pledged. Obligated Group members are jointly and severally responsible for payments on the note, subject to the Master Indenture's terms.", "evidenceRefs": ["cover", "trust-estate", "collateral"] },
+        { "kind": "enterprise_revenue", "entityRef": "group", "pledgedSource": "Gross receipts of the Obligated Group members secure the 2017-1 Note under the Master Indenture.", "lienPriority": "parity", "collateralAndLimits": "On parity with the other non-subordinate obligations under the Master Indenture. The Deed of Trust also encumbers the CCMC Memorial Campus while the specified 2004 bonds remain outstanding.", "evidenceRefs": ["financing", "collateral"] }
+      ],
+      "ratings": [
+        { "agency": "Standard & Poor’s Ratings Services", "grade": "A", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] },
+        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "ratings"] }
+      ],
+      "tax": {
+        "federalIncome": "exempt", "individualAmtPreference": false,
+        "corporateAmtNotes": "Under then-existing law, interest is included in adjusted current earnings for corporate alternative minimum tax.",
+        "stateLocalTreatment": [{ "jurisdiction": "West Virginia and its political subdivisions and agencies", "treatment": "exempt", "conditions": "The bonds and interest and income thereon are exempt except for inheritance taxes." }],
+        "evidenceRefs": ["cover"]
+      },
+      "continuingDisclosure": {
+        "applicability": "applicable", "responsibleEntityRefs": ["agent"],
+        "annualSchedule": { "fiscalYearEnd": "12-31", "dueOffset": 150, "offsetUnit": "calendar_days", "firstPeriodEnd": "2016-12-31", "requiredReports": ["Annual financial information and operating data specified in Appendix E"] },
+        "otherReportingTerms": "Quarterly unaudited financial information and operating data within 60 days of quarter-end, and notices of specified events.",
+        "priorComplianceSummary": "The group reports inconsistent coverage across system, group and division disclosures and reports that certain material events were posted for some but not all outstanding series.",
+        "evidenceRefs": ["disclosure"]
+      },
+      "sourcesAndUses": [
+        { "side": "source", "category": "bond_par", "label": "Par Amount", "amount": 185320000, "status": "estimated", "evidenceRefs": ["financing"] },
+        { "side": "source", "category": "premium", "label": "Net Original Issue Premium", "amount": 8095642.45, "status": "estimated", "evidenceRefs": ["financing"] },
+        { "side": "use", "category": "project", "label": "Project Fund", "amount": 191680353, "status": "estimated", "evidenceRefs": ["financing"] },
+        { "side": "use", "category": "issuance_cost", "label": "Costs of Issuance Fund", "amount": 1735289.45, "status": "estimated", "evidenceRefs": ["financing"] }
+      ],
+      "evidenceRefs": ["cover", "project", "financing"]
+    }
+  ],
+  "financialReports": [
+    { "entityRef": "agent", "title": "West Virginia United Health System, Inc. and Controlled Entities – Consolidated Financial Statements", "periodEnd": "2015-12-31", "auditStatus": "audited", "evidenceRefs": ["audit"] }
+  ]
+}

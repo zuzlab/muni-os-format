@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Municipal Official Statement Companion 0.1.0",
+  "description": "Draft format for source-backed facts about a U.S. municipal offering. Monetary amounts are USD, rates are percentage points, and prices are per 100 of par.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "document", "sources", "evidence", "entities", "issues"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "schemaUrl": {
+      "type": "string", "format": "uri",
+      "description": "Optional URL for finding the schema matching schemaVersion. May point to the schema file or its repository file view. Does not select or override the validation schema."
+    },
+    "document": { "$ref": "#/$defs/document" },
+    "sources": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/source" }
+    },
+    "evidence": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/locator" }
+    },
+    "entities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entity" } },
+    "issues": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/issue" } },
+    "financialReports": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/financialReport" } },
+    "missingValues": {
+      "type": "object", "minProperties": 1,
+      "description": "Keys are JSON Pointers to omitted properties whose parent objects exist.",
+      "propertyNames": { "pattern": "^(?:/(?:[^~/]|~[01])*)+$" },
+      "additionalProperties": { "$ref": "#/$defs/missingValue" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "format": "date" },
+    "dateOrTimestamp": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "string", "format": "date-time" }] },
+    "usd": { "type": "number", "minimum": 0 },
+    "percent": { "type": "number" },
+    "price": { "type": "number", "minimum": 0 },
+    "refs": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "evidenceRefs": { "$ref": "#/$defs/refs", "description": "Keys in the companion's evidence object." },
+    "missingValue": {
+      "type": "object", "additionalProperties": false, "required": ["reason"],
+      "properties": {
+        "reason": { "enum": ["not_disclosed", "not_applicable", "not_yet_available", "not_found", "conflicting_sources"] },
+        "note": { "$ref": "#/$defs/text" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "title", "sourceId", "evidenceRefs"],
+      "properties": {
+        "kind": { "enum": ["preliminary_os", "final_os", "amendment", "supplement", "other"] },
+        "title": { "$ref": "#/$defs/text" },
+        "sourceId": { "$ref": "#/$defs/id" },
+        "statementDate": { "$ref": "#/$defs/date" },
+        "postedAt": { "$ref": "#/$defs/dateOrTimestamp" },
+        "filingStatus": { "enum": ["current", "archived", "other"] },
+        "ids": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "submissionId": { "$ref": "#/$defs/text" },
+            "documentId": { "$ref": "#/$defs/text" },
+            "fileId": { "$ref": "#/$defs/text" }
+          }
+        },
+        "relatedDocuments": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["sourceId", "relationship"],
+            "properties": {
+              "sourceId": { "$ref": "#/$defs/id" },
+              "relationship": { "enum": ["preliminary_for", "final_for", "amends", "supplements", "replaces", "part_of", "other"] }
+            }
+          }
+        },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "anyOf": [{ "required": ["path"] }, { "required": ["url"] }],
+      "properties": {
+        "kind": { "enum": ["official_statement_pdf", "msrb_index_xml", "incorporated_document", "other"] },
+        "path": { "type": "string", "format": "uri-reference", "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?!/)[^\\\\?#]+$", "description": "Local URI path relative to the companion; no scheme, query or fragment." },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "locator": {
+      "type": "object", "additionalProperties": false, "required": ["sourceId"],
+      "anyOf": [{ "required": ["pdfPageStart"] }, { "required": ["xmlPath"] }, { "required": ["section"] }],
+      "dependentRequired": { "pdfPageEnd": ["pdfPageStart"] },
+      "properties": {
+        "sourceId": { "$ref": "#/$defs/id" },
+        "pdfPageStart": { "type": "integer", "minimum": 1 },
+        "pdfPageEnd": { "type": "integer", "minimum": 1 },
+        "printedPageLabel": { "$ref": "#/$defs/text" },
+        "section": { "$ref": "#/$defs/text" },
+        "xmlPath": { "$ref": "#/$defs/text" }
+      }
+    },
+    "entity": {
+      "type": "object", "additionalProperties": false, "required": ["id", "legalName", "roles", "evidenceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "legalName": { "$ref": "#/$defs/text" },
+        "roles": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["issuer", "obligated_person", "conduit_borrower", "obligated_group", "obligated_group_agent", "guarantor", "other"] }
+        },
+        "entityType": { "enum": ["state", "local_government", "school_district", "special_district", "authority", "nonprofit", "other"] },
+        "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "issue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "issuerRef", "title", "instrument", "evidenceRefs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "issuerRef": { "$ref": "#/$defs/id" },
+        "obligorRefs": { "$ref": "#/$defs/refs" },
+        "title": { "$ref": "#/$defs/text" },
+        "seriesLabel": { "$ref": "#/$defs/text" },
+        "instrument": { "enum": ["bond", "note", "commercial_paper", "certificate", "other"] },
+        "sector": { "enum": ["general_government", "k12", "higher_education", "health_care", "water_sewer", "energy", "transportation", "housing", "other"] },
+        "purposeTypes": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["new_money", "current_refunding", "advance_refunding", "refunding_unspecified", "other"] }
+        },
+        "purposeSummary": { "$ref": "#/$defs/text" },
+        "parAmount": { "$ref": "#/$defs/usd" },
+        "termsStatus": { "enum": ["estimated", "final", "as_reported"] },
+        "datedDate": { "$ref": "#/$defs/date" },
+        "datedDateBasis": { "enum": ["date_of_delivery", "other"] },
+        "closing": { "$ref": "#/$defs/closing" },
+        "saleMethod": { "enum": ["competitive", "negotiated", "direct_placement", "other"] },
+        "dealParties": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/dealParty" } },
+        "paymentTerms": { "$ref": "#/$defs/paymentTerms" },
+        "maturitySchedule": { "$ref": "#/$defs/maturitySchedule" },
+        "redemption": { "$ref": "#/$defs/redemption" },
+        "pledges": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/pledge" } },
+        "ratings": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rating" } },
+        "creditSupport": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/creditSupport" } },
+        "tax": { "$ref": "#/$defs/tax" },
+        "continuingDisclosure": { "$ref": "#/$defs/continuingDisclosure" },
+        "sourcesAndUses": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/fundingLine" } },
+        "materialRisks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/risk" } },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "closing": {
+      "type": "object", "additionalProperties": false, "required": ["date", "status", "evidenceRefs"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "status": { "enum": ["expected", "actual", "as_reported"] },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "dealParty": {
+      "type": "object", "additionalProperties": false, "required": ["name", "role", "evidenceRefs"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "role": { "enum": ["lead_underwriter", "underwriter", "co_manager", "purchaser", "municipal_advisor", "bond_counsel", "disclosure_counsel", "trustee", "paying_agent", "registrar", "escrow_agent", "remarketing_agent", "other"] },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "paymentTerms": {
+      "type": "object", "additionalProperties": false, "required": ["evidenceRefs"], "minProperties": 2,
+      "properties": {
+        "firstInterestPayment": { "$ref": "#/$defs/date" },
+        "interestAccrualStart": { "$ref": "#/$defs/date" },
+        "frequency": { "enum": ["annual", "semiannual", "quarterly", "monthly", "at_maturity", "irregular", "other"] },
+        "scheduleText": { "$ref": "#/$defs/text" },
+        "minimumDenomination": { "$ref": "#/$defs/usd" },
+        "denominationIncrement": { "$ref": "#/$defs/usd" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "maturitySchedule": {
+      "type": "object", "additionalProperties": false, "required": ["coverage", "securities", "evidenceRefs"],
+      "properties": {
+        "coverage": { "enum": ["complete", "partial"] },
+        "securities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/security" } },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs", "description": "Source of the maturity table. Individual securities can cite additional evidence." }
+      }
+    },
+    "security": {
+      "type": "object", "additionalProperties": false, "required": ["id", "maturityDate", "principalAmount"],
+      "dependentRequired": { "yieldBasis": ["offeringYield"], "yieldToDate": ["yieldBasis"] },
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "cusip9": { "type": "string", "pattern": "^[0-9A-Z*@#]{8}[0-9]$" },
+        "maturityDate": { "$ref": "#/$defs/date" },
+        "principalAmount": { "$ref": "#/$defs/usd" },
+        "principalDueAtMaturity": { "$ref": "#/$defs/usd", "description": "Stated final principal installment after scheduled sinking-fund redemptions, if separately shown." },
+        "principalStructure": { "enum": ["serial", "term", "other"] },
+        "couponType": { "enum": ["fixed", "variable", "zero_coupon", "other"] },
+        "couponRate": { "$ref": "#/$defs/percent" },
+        "offeringPrice": { "$ref": "#/$defs/price" },
+        "offeringYield": { "$ref": "#/$defs/percent" },
+        "yieldBasis": { "enum": ["to_maturity", "to_call", "to_put", "to_worst", "other"] },
+        "yieldToDate": { "$ref": "#/$defs/date" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "redemption": {
+      "type": "object", "additionalProperties": false, "required": ["evidenceRefs"],
+      "anyOf": [{ "required": ["optionalCall"] }, { "required": ["provisions"] }],
+      "properties": {
+        "optionalCall": { "type": "boolean", "description": "Whether any security in the series is subject to an ordinary optional call." },
+        "provisions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/redemptionProvision" } },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["optionalCall"], "properties": { "optionalCall": { "const": true } } },
+          "then": { "required": ["provisions"], "properties": { "provisions": { "contains": { "properties": { "kind": { "const": "optional" } }, "required": ["kind"] } } } }
+        },
+        {
+          "if": { "required": ["optionalCall"], "properties": { "optionalCall": { "const": false } } },
+          "then": { "properties": { "provisions": { "not": { "contains": { "properties": { "kind": { "const": "optional" } }, "required": ["kind"] } } } } }
+        }
+      ]
+    },
+    "redemptionProvision": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "evidenceRefs"],
+      "properties": {
+        "kind": { "enum": ["optional", "mandatory_sinking_fund", "extraordinary", "other"] },
+        "securityRefs": { "$ref": "#/$defs/refs", "description": "Security IDs in this issue. Omitted when the provision covers the whole series." },
+        "earliestDate": { "$ref": "#/$defs/date" },
+        "price": { "$ref": "#/$defs/price" },
+        "plusAccruedInterest": { "type": "boolean" },
+        "triggerOrFormula": { "$ref": "#/$defs/text" },
+        "noticeMinDays": { "type": "integer", "minimum": 0 },
+        "noticeMaxDays": { "type": "integer", "minimum": 0 },
+        "schedule": {
+          "type": "array", "minItems": 1,
+          "description": "Price windows or scheduled principal redemptions; exclude the final maturity installment from a sinking-fund schedule.",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["date"],
+            "anyOf": [{ "required": ["price"] }, { "required": ["principal"] }],
+            "properties": {
+              "date": { "$ref": "#/$defs/date" },
+              "endDate": { "$ref": "#/$defs/date" },
+              "price": { "$ref": "#/$defs/price" },
+              "principal": { "$ref": "#/$defs/usd" }
+            }
+          }
+        },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "if": { "required": ["kind"], "properties": { "kind": { "const": "mandatory_sinking_fund" } } },
+      "then": { "required": ["schedule"], "properties": { "schedule": { "items": { "required": ["principal"] } } } }
+    },
+    "pledge": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "pledgedSource", "evidenceRefs"],
+      "properties": {
+        "kind": { "enum": ["unlimited_tax_go", "limited_tax_go", "dedicated_tax", "enterprise_revenue", "lease_appropriation", "conduit_loan_payments", "assessment", "other"] },
+        "pledgedSource": { "$ref": "#/$defs/text" },
+        "entityRef": { "$ref": "#/$defs/id" },
+        "lienPriority": { "enum": ["senior", "parity", "subordinate", "other"] },
+        "collateralAndLimits": { "$ref": "#/$defs/text" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "rating": {
+      "type": "object", "additionalProperties": false, "required": ["agency", "status", "evidenceRefs"],
+      "properties": {
+        "agency": { "$ref": "#/$defs/text" },
+        "grade": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["assigned", "expected", "applied_for", "not_rated", "withdrawn", "other"] },
+        "basis": { "enum": ["underlying", "enhanced", "other"] },
+        "scope": { "enum": ["issuer", "issue", "security", "other"] },
+        "targetRef": { "$ref": "#/$defs/id" },
+        "term": { "enum": ["long_term", "short_term", "other"] },
+        "outlook": { "enum": ["positive", "stable", "negative", "developing", "other"] },
+        "ratingDate": { "$ref": "#/$defs/date" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      },
+      "if": { "properties": { "status": { "const": "assigned" } }, "required": ["status"] },
+      "then": { "required": ["grade"] }
+    },
+    "creditSupport": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "evidenceRefs"],
+      "properties": {
+        "kind": { "enum": ["bond_insurance", "guarantee", "letter_of_credit", "liquidity_facility", "program_support", "other"] },
+        "providerRef": { "$ref": "#/$defs/id" },
+        "securityRefs": { "$ref": "#/$defs/refs" },
+        "coveredPaymentsAndTriggers": { "$ref": "#/$defs/text" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "tax": {
+      "type": "object", "additionalProperties": false, "required": ["evidenceRefs"], "minProperties": 2,
+      "properties": {
+        "federalIncome": { "enum": ["exempt", "taxable", "other"] },
+        "stateLocalTreatment": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["jurisdiction", "treatment"],
+            "properties": {
+              "jurisdiction": { "$ref": "#/$defs/text" },
+              "treatment": { "enum": ["exempt", "taxable", "conditional", "other"] },
+              "conditions": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "individualAmtPreference": { "type": "boolean" },
+        "corporateAmtNotes": { "$ref": "#/$defs/text" },
+        "bankQualified": { "type": "boolean" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "continuingDisclosure": {
+      "type": "object", "additionalProperties": false, "required": ["evidenceRefs"], "minProperties": 2,
+      "properties": {
+        "applicability": { "enum": ["applicable", "exempt", "other"] },
+        "responsibleEntityRefs": { "$ref": "#/$defs/refs" },
+        "annualSchedule": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "dependentRequired": { "dueOffset": ["offsetUnit"], "offsetUnit": ["dueOffset"] },
+          "properties": {
+            "fiscalYearEnd": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+            "dueOffset": { "type": "integer", "minimum": 0 },
+            "offsetUnit": { "enum": ["calendar_days", "business_days", "months"] },
+            "firstPeriodEnd": { "$ref": "#/$defs/date" },
+            "requiredReports": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+          }
+        },
+        "otherReportingTerms": { "$ref": "#/$defs/text" },
+        "priorComplianceSummary": { "$ref": "#/$defs/text" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "fundingLine": {
+      "type": "object", "additionalProperties": false, "required": ["side", "category", "label", "amount", "evidenceRefs"],
+      "properties": {
+        "side": { "enum": ["source", "use"] },
+        "category": { "enum": ["bond_par", "premium", "discount", "issuer_contribution", "project", "refunding_escrow", "reserve", "issuance_cost", "underwriting_discount", "other"] },
+        "label": { "$ref": "#/$defs/text" },
+        "amount": { "type": "number", "description": "USD, retaining the original sign." },
+        "status": { "enum": ["estimated", "final", "as_reported"] },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "risk": {
+      "type": "object", "additionalProperties": false, "required": ["category", "summary", "evidenceRefs"],
+      "properties": {
+        "category": { "enum": ["revenue_concentration", "tax_base", "regulatory", "litigation", "operating", "counterparty", "refinancing", "pension", "physical_climate", "cyber", "other"] },
+        "summary": { "$ref": "#/$defs/text" },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    },
+    "financialReport": {
+      "type": "object", "additionalProperties": false, "required": ["entityRef", "periodEnd", "auditStatus", "evidenceRefs"],
+      "properties": {
+        "entityRef": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "periodEnd": { "$ref": "#/$defs/date" },
+        "auditStatus": { "enum": ["audited", "unaudited"] },
+        "evidenceRefs": { "$ref": "#/$defs/evidenceRefs" }
+      }
+    }
+  }
+}

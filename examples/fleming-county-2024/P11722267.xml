@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<SubscriptionDataMessage xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" SubmissionTransactionCount="1" ReplayDate="2024-01-13" xmlns="http://emma.msrb.org/schemas/subscriptionV4messages/types">
+  <Submission SubmissionIdentifier="P11305328" SubmissionType="PrimaryMarketDisclosure" SubmissionStatus="Publish" IssuerSubmitted="No" SubmissionTransactionDateTime="2024-01-12T10:41:10.857639-05:00">
+    <Offering OfferingType="Bond" UnderwritingSpreadDisclosureIndicator="NotDisclosed_CompetitiveSale">
+      <Issue IssueType="NewIssue" SecurityType="CUSIP9" IssueDescription="SCHOOL BUILDING REVENUE BONDS, SERIES OF 2024" IssuerName="FLEMING COUNTY SCHOOL DISTRICT FINANCE CORPORATION" IssuerState="KY" IssueClosingDate="2024-01-25" IssueDatedDate="2024-01-25" IsSubjectToContinuingDisclosureAgreement="No">
+        <FormalAwardDateTime>
+          <Date>2024-01-04</Date>
+          <Time>10:53</Time>
+        </FormalAwardDateTime>
+        <FirstTradeExecutionDateTime>
+          <Date>2024-01-05</Date>
+          <Time>11:00</Time>
+        </FirstTradeExecutionDateTime>
+        <UnderlyingSecurities>
+          <Security CUSIP9="339162ME6" MaturityDate="2029-02-01" InitialOfferingPriceYield="100" InitialOfferingPrice="100" InitialOfferingYield="3.25" MaturityPrincipalAmount="60000" InterestRate="3.25" CUSIPStatus="Underwritten" ParValueUnderwritten="60000" />
+          <Security CUSIP9="339162MN6" MaturityDate="2037-02-01" InitialOfferingPriceYield="103.468" InitialOfferingPrice="103.468" InitialOfferingYield="3.5" MaturityPrincipalAmount="125000" InterestRate="4" CUSIPStatus="Underwritten" ParValueUnderwritten="125000" />
+          <Security CUSIP9="339162MV8" MaturityDate="2044-02-01" InitialOfferingPriceYield="100" InitialOfferingPrice="100" InitialOfferingYield="4" MaturityPrincipalAmount="145000" InterestRate="4" CUSIPStatus="Underwritten" ParValueUnderwritten="145000" />
+        </UnderlyingSecurities>
+      </Issue>
+    </Offering>
+    <Document DocumentIdentifier="P11323764" DocumentType="OfficialStatement" DocumentStatus="Current" DocumentPostingDate="2024-01-12">
+      <UnderlyingFiles>
+        <File FileIdentifier="P11757175" FileOrder="1" FileStatus="Current" FilePostingDate="2024-01-12" />
+      </UnderlyingFiles>
+    </Document>
+  </Submission>
+</SubscriptionDataMessage>

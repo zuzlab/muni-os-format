@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "0.1.0",
+  "document": {
+    "kind": "final_os",
+    "title": "Grapeview School District No. 54 Unlimited Tax General Obligation Bonds, 2013A (Tax-Exempt) and 2013B (Taxable)",
+    "sourceId": "os", "statementDate": "2013-06-25", "evidenceRefs": ["cover", "underwriting"]
+  },
+  "sources": {
+    "os": { "kind": "official_statement_pdf", "path": "EA821289.pdf", "url": "https://emma.msrb.org/EA544669-EA424289-EA821289.pdf" }
+  },
+  "evidence": {
+    "cover": { "sourceId": "os", "pdfPageStart": 1, "section": "Cover" },
+    "maturities": { "sourceId": "os", "pdfPageStart": 2, "section": "Inside cover; Maturity Schedule for both series" },
+    "calls-a": { "sourceId": "os", "pdfPageStart": 9, "section": "Redemption Provisions; 2013A term bond schedule" },
+    "sinking-b": { "sourceId": "os", "pdfPageStart": 10, "section": "2013B term bond schedule" },
+    "proceeds": { "sourceId": "os", "pdfPageStart": 13, "section": "Purpose and Use of Proceeds" },
+    "security": { "sourceId": "os", "pdfPageStart": 13, "section": "Security" },
+    "report": { "sourceId": "os", "pdfPageStart": 28, "section": "Auditing" },
+    "report-appendix": { "sourceId": "os", "pdfPageStart": 65, "section": "Appendix D – Unaudited financial statements" },
+    "underwriting": { "sourceId": "os", "pdfPageStart": 46, "section": "Underwriting" },
+    "ratings": { "sourceId": "os", "pdfPageStart": 46, "section": "Ratings" },
+    "district-disclosure": { "sourceId": "os", "pdfPageStart": 57, "pdfPageEnd": 58, "section": "Appendix B – Undertaking to Provide Continuing Disclosure" },
+    "state-guarantee": { "sourceId": "os", "pdfPageStart": 62, "section": "Appendix C – Washington State School District Credit Enhancement Program" },
+    "state-disclosure": { "sourceId": "os", "pdfPageStart": 63, "section": "Appendix C – State of Washington – Continuing Disclosure" }
+  },
+  "entities": [
+    { "id": "district", "legalName": "Grapeview School District No. 54", "roles": ["issuer", "obligated_person"], "entityType": "school_district", "state": "WA", "evidenceRefs": ["cover", "security"] },
+    { "id": "state", "legalName": "State of Washington", "roles": ["guarantor", "obligated_person"], "entityType": "state", "state": "WA", "evidenceRefs": ["cover", "state-guarantee", "district-disclosure"] }
+  ],
+  "issues": [
+    {
+      "id": "series-2013a", "issuerRef": "district", "obligorRefs": ["district"],
+      "title": "Unlimited Tax General Obligation Bonds, 2013A (Tax-Exempt)",
+      "seriesLabel": "2013A", "instrument": "bond", "sector": "k12",
+      "purposeTypes": ["new_money"], "purposeSummary": "Renovate and modernize Grapeview School and pay costs of issuance, sale and delivery.",
+      "parAmount": 10000000, "termsStatus": "final", "datedDateBasis": "date_of_delivery",
+      "closing": { "date": "2013-07-16", "status": "expected", "evidenceRefs": ["cover"] },
+      "dealParties": [
+        { "name": "D.A. Davidson & Co.", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Foster Pepper PLLC", "role": "bond_counsel", "evidenceRefs": ["cover"] }
+      ],
+      "paymentTerms": { "firstInterestPayment": "2014-06-01", "frequency": "semiannual", "scheduleText": "June 1 and December 1.", "minimumDenomination": 5000, "denominationIncrement": 5000, "evidenceRefs": ["cover"] },
+      "maturitySchedule": {
+        "coverage": "complete",
+        "securities": [
+          { "id": "serial-2019", "maturityDate": "2019-12-01", "principalAmount": 220000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 3, "offeringPrice": 104.247, "offeringYield": 2.28 },
+          { "id": "serial-2020", "maturityDate": "2020-12-01", "principalAmount": 120000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 3, "offeringPrice": 102.666, "offeringYield": 2.6 },
+          { "id": "serial-2021", "maturityDate": "2021-12-01", "principalAmount": 505000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4, "offeringPrice": 108.434, "offeringYield": 2.86 },
+          { "id": "serial-2022", "maturityDate": "2022-12-01", "principalAmount": 545000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 3, "offeringPrice": 99.189, "offeringYield": 3.1 },
+          { "id": "serial-2023", "maturityDate": "2023-12-01", "principalAmount": 580000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4, "offeringPrice": 106.724, "offeringYield": 3.2, "yieldBasis": "to_call", "yieldToDate": "2023-06-01" },
+          { "id": "serial-2024", "maturityDate": "2024-12-01", "principalAmount": 620000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4.25, "offeringPrice": 107.772, "offeringYield": 3.32, "yieldBasis": "to_call", "yieldToDate": "2023-06-01" },
+          { "id": "serial-2025", "maturityDate": "2025-12-01", "principalAmount": 665000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4.375, "offeringPrice": 107.249, "offeringYield": 3.5, "yieldBasis": "to_call", "yieldToDate": "2023-06-01" },
+          { "id": "serial-2026", "maturityDate": "2026-12-01", "principalAmount": 715000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 5, "offeringPrice": 112.874, "offeringYield": 3.45, "yieldBasis": "to_call", "yieldToDate": "2023-06-01" },
+          { "id": "term-2028", "maturityDate": "2028-12-01", "principalAmount": 1600000, "principalDueAtMaturity": 830000, "principalStructure": "term", "couponType": "fixed", "couponRate": 5, "offeringPrice": 110.493, "offeringYield": 3.72, "yieldBasis": "to_call", "yieldToDate": "2023-06-01", "evidenceRefs": ["calls-a"] },
+          { "id": "term-2030", "maturityDate": "2030-12-01", "principalAmount": 1840000, "principalDueAtMaturity": 950000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4.125, "offeringPrice": 97.989, "offeringYield": 4.29, "evidenceRefs": ["calls-a"] },
+          { "id": "term-2032", "maturityDate": "2032-12-01", "principalAmount": 2090000, "principalDueAtMaturity": 1080000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4.375, "offeringPrice": 98.263, "offeringYield": 4.51, "evidenceRefs": ["calls-a"] },
+          { "id": "serial-2033", "maturityDate": "2033-06-01", "principalAmount": 500000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 4.5, "offeringPrice": 99.216, "offeringYield": 4.56 }
+        ],
+        "evidenceRefs": ["maturities"]
+      },
+      "redemption": {
+        "optionalCall": true,
+        "provisions": [
+          { "kind": "optional", "securityRefs": ["serial-2023", "serial-2024", "serial-2025", "serial-2026", "term-2028", "term-2030", "term-2032", "serial-2033"], "earliestDate": "2023-06-01", "price": 100, "plusAccruedInterest": true, "evidenceRefs": ["calls-a"] },
+          { "kind": "mandatory_sinking_fund", "securityRefs": ["term-2028"], "price": 100, "plusAccruedInterest": true, "schedule": [{ "date": "2027-12-01", "principal": 770000 }], "evidenceRefs": ["calls-a"] },
+          { "kind": "mandatory_sinking_fund", "securityRefs": ["term-2030"], "price": 100, "plusAccruedInterest": true, "schedule": [{ "date": "2029-12-01", "principal": 890000 }], "evidenceRefs": ["calls-a"] },
+          { "kind": "mandatory_sinking_fund", "securityRefs": ["term-2032"], "price": 100, "plusAccruedInterest": true, "schedule": [{ "date": "2031-12-01", "principal": 1010000 }], "evidenceRefs": ["calls-a"] }
+        ],
+        "evidenceRefs": ["calls-a"]
+      },
+      "pledges": [{ "kind": "unlimited_tax_go", "entityRef": "district", "pledgedSource": "Full faith, credit and resources of the District, including annual ad valorem taxes on all taxable property in the District without limit as to rate or amount.", "evidenceRefs": ["security"] }],
+      "ratings": [
+        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
+        { "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
+      ],
+      "creditSupport": [{ "kind": "guarantee", "providerRef": "state", "coveredPaymentsAndTriggers": "The Washington State School District Credit Enhancement Program guarantees scheduled principal and interest when due, backed by the full faith, credit and taxing power of the State.", "evidenceRefs": ["security", "state-guarantee"] }],
+      "tax": { "federalIncome": "exempt", "individualAmtPreference": false, "bankQualified": true, "corporateAmtNotes": "The opinion states that interest is included in adjusted current earnings for corporate alternative minimum tax under then-existing law.", "evidenceRefs": ["cover"] },
+      "continuingDisclosure": {
+        "applicability": "applicable", "responsibleEntityRefs": ["district", "state"],
+        "otherReportingTerms": "The District provides annual financial statements, debt data, assessed values and tax information by the last day of the ninth month after its fiscal year ends, and notices of listed events within ten business days. The State has a separate seven-month deadline for its annual financial statements and financial and operating information.",
+        "evidenceRefs": ["district-disclosure", "state-disclosure"]
+      },
+      "sourcesAndUses": [
+        { "side": "source", "category": "bond_par", "label": "Principal Amount of the Bonds", "amount": 10000000, "evidenceRefs": ["proceeds"] },
+        { "side": "source", "category": "premium", "label": "Original Issue Premium (Discount)", "amount": 368817, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "project", "label": "Deposit to the Capital Projects Fund", "amount": 10291310, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "issuance_cost", "label": "Costs of Issuance of the Bonds", "amount": 32507, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "underwriting_discount", "label": "Underwriter’s Discount", "amount": 45000, "evidenceRefs": ["proceeds"] }
+      ],
+      "evidenceRefs": ["cover", "proceeds"]
+    },
+    {
+      "id": "series-2013b", "issuerRef": "district", "obligorRefs": ["district"],
+      "title": "Unlimited Tax General Obligation Bonds, 2013B (Taxable)",
+      "seriesLabel": "2013B", "instrument": "bond", "sector": "k12",
+      "purposeTypes": ["new_money"], "purposeSummary": "Renovate and modernize Grapeview School and pay costs of issuance, sale and delivery.",
+      "parAmount": 2235000, "termsStatus": "final", "datedDateBasis": "date_of_delivery",
+      "closing": { "date": "2013-07-16", "status": "expected", "evidenceRefs": ["cover"] },
+      "dealParties": [
+        { "name": "D.A. Davidson & Co.", "role": "underwriter", "evidenceRefs": ["underwriting"] },
+        { "name": "Foster Pepper PLLC", "role": "bond_counsel", "evidenceRefs": ["cover"] }
+      ],
+      "paymentTerms": { "firstInterestPayment": "2014-06-01", "frequency": "semiannual", "scheduleText": "June 1 and December 1.", "minimumDenomination": 5000, "denominationIncrement": 5000, "evidenceRefs": ["cover"] },
+      "maturitySchedule": {
+        "coverage": "complete",
+        "securities": [
+          { "id": "serial-2014", "maturityDate": "2014-12-01", "principalAmount": 150000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 0.65, "offeringPrice": 100, "offeringYield": 0.65 },
+          { "id": "serial-2015", "maturityDate": "2015-12-01", "principalAmount": 345000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 0.95, "offeringPrice": 100, "offeringYield": 0.95 },
+          { "id": "serial-2016", "maturityDate": "2016-12-01", "principalAmount": 365000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 1.4, "offeringPrice": 100, "offeringYield": 1.4 },
+          { "id": "serial-2017", "maturityDate": "2017-12-01", "principalAmount": 390000, "principalStructure": "serial", "couponType": "fixed", "couponRate": 1.9, "offeringPrice": 100, "offeringYield": 1.9 },
+          { "id": "term-2020", "maturityDate": "2020-12-01", "principalAmount": 985000, "principalDueAtMaturity": 355000, "principalStructure": "term", "couponType": "fixed", "couponRate": 3, "offeringPrice": 99.343, "offeringYield": 3.1, "evidenceRefs": ["sinking-b"] }
+        ],
+        "evidenceRefs": ["maturities"]
+      },
+      "redemption": {
+        "optionalCall": false,
+        "provisions": [
+          { "kind": "mandatory_sinking_fund", "securityRefs": ["term-2020"], "price": 100, "plusAccruedInterest": true, "schedule": [{ "date": "2018-12-01", "principal": 410000 }, { "date": "2019-12-01", "principal": 220000 }], "evidenceRefs": ["calls-a", "sinking-b"] }
+        ],
+        "evidenceRefs": ["calls-a", "sinking-b"]
+      },
+      "pledges": [{ "kind": "unlimited_tax_go", "entityRef": "district", "pledgedSource": "Full faith, credit and resources of the District, including annual ad valorem taxes on all taxable property in the District without limit as to rate or amount.", "evidenceRefs": ["security"] }],
+      "ratings": [
+        { "agency": "Moody’s Investors Service", "grade": "A2", "status": "assigned", "basis": "underlying", "scope": "issue", "evidenceRefs": ["ratings"] },
+        { "agency": "Moody’s Investors Service", "grade": "Aa1", "status": "assigned", "basis": "enhanced", "scope": "issue", "evidenceRefs": ["ratings"] }
+      ],
+      "creditSupport": [{ "kind": "guarantee", "providerRef": "state", "coveredPaymentsAndTriggers": "The Washington State School District Credit Enhancement Program guarantees scheduled principal and interest when due, backed by the full faith, credit and taxing power of the State.", "evidenceRefs": ["security", "state-guarantee"] }],
+      "tax": { "federalIncome": "taxable", "evidenceRefs": ["cover"] },
+      "continuingDisclosure": {
+        "applicability": "applicable", "responsibleEntityRefs": ["district", "state"],
+        "otherReportingTerms": "The District provides annual financial statements, debt data, assessed values and tax information by the last day of the ninth month after its fiscal year ends, and notices of listed events within ten business days. The State has a separate seven-month deadline for its annual financial statements and financial and operating information.",
+        "evidenceRefs": ["district-disclosure", "state-disclosure"]
+      },
+      "sourcesAndUses": [
+        { "side": "source", "category": "bond_par", "label": "Principal Amount of the Bonds", "amount": 2235000, "evidenceRefs": ["proceeds"] },
+        { "side": "source", "category": "discount", "label": "Original Issue Premium (Discount)", "amount": -6471, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "project", "label": "Deposit to the Capital Projects Fund", "amount": 2208690, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "issuance_cost", "label": "Costs of Issuance of the Bonds", "amount": 7266, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "underwriting_discount", "label": "Underwriter’s Discount", "amount": 10058, "evidenceRefs": ["proceeds"] },
+        { "side": "use", "category": "other", "label": "Deposit to Debt Service Fund", "amount": 2515, "evidenceRefs": ["proceeds"] }
+      ],
+      "evidenceRefs": ["cover", "proceeds"]
+    }
+  ],
+  "financialReports": [
+    { "entityRef": "district", "title": "Annual Financial Statements (Report F-196)", "periodEnd": "2012-08-31", "auditStatus": "unaudited", "evidenceRefs": ["report", "report-appendix"] }
+  ]
+}

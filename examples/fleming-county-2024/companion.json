@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "0.1.0",
+  "document": {
+    "kind": "final_os",
+    "title": "Fleming County School District Finance Corporation School Building Revenue Bonds, Series of 2024",
+    "sourceId": "os",
+    "statementDate": "2024-01-04",
+    "postedAt": "2024-01-12",
+    "filingStatus": "current",
+    "ids": { "submissionId": "P11305328", "documentId": "P11323764", "fileId": "P11757175" },
+    "evidenceRefs": ["cover", "index-submission", "index-document", "index-file"]
+  },
+  "sources": {
+    "os": { "kind": "official_statement_pdf", "path": "P11757175.pdf", "url": "https://emma.msrb.org/P11722267-P11323764-P11757175.pdf" },
+    "index": { "kind": "msrb_index_xml", "path": "P11722267.xml" }
+  },
+  "evidence": {
+    "cover": { "sourceId": "os", "pdfPageStart": 1, "section": "Cover and offered maturities" },
+    "parties": { "sourceId": "os", "pdfPageStart": 2, "printedPageLabel": "ii", "section": "Transaction parties" },
+    "introduction": { "sourceId": "os", "pdfPageStart": 5, "section": "Introduction" },
+    "commission": { "sourceId": "os", "pdfPageStart": 7, "section": "Kentucky School Facilities Construction Commission" },
+    "terms": { "sourceId": "os", "pdfPageStart": 9, "section": "The Bonds" },
+    "calls": { "sourceId": "os", "pdfPageStart": 9, "pdfPageEnd": 10, "section": "Redemption" },
+    "sinking": { "sourceId": "os", "pdfPageStart": 10, "section": "Mandatory Sinking Fund Redemption" },
+    "security": { "sourceId": "os", "pdfPageStart": 10, "pdfPageEnd": 11, "section": "Security; The Lease; Pledge of Rental Revenues" },
+    "state-support": { "sourceId": "os", "pdfPageStart": 11, "section": "Commission's Participation; State Intercept" },
+    "disclosure": { "sourceId": "os", "pdfPageStart": 18, "section": "Continuing Disclosure; Exemption" },
+    "tax": { "sourceId": "os", "pdfPageStart": 19, "section": "Tax Exemption; Bank Qualified" },
+    "rating": { "sourceId": "os", "pdfPageStart": 20, "section": "Bond Rating" },
+    "index-submission": { "sourceId": "index", "xmlPath": "/SubscriptionDataMessage/Submission" },
+    "index-issue": { "sourceId": "index", "xmlPath": "/SubscriptionDataMessage/Submission/Offering/Issue" },
+    "index-securities": { "sourceId": "index", "xmlPath": "/SubscriptionDataMessage/Submission/Offering/Issue/UnderlyingSecurities/Security" },
+    "index-document": { "sourceId": "index", "xmlPath": "/SubscriptionDataMessage/Submission/Document[@DocumentIdentifier='P11323764']" },
+    "index-file": { "sourceId": "index", "xmlPath": "/SubscriptionDataMessage/Submission/Document/UnderlyingFiles/File[@FileIdentifier='P11757175']" }
+  },
+  "entities": [
+    { "id": "corporation", "legalName": "Fleming County School District Finance Corporation", "roles": ["issuer"], "state": "KY", "evidenceRefs": ["cover", "index-issue"] },
+    { "id": "board", "legalName": "Fleming County Board of Education", "roles": ["obligated_person"], "state": "KY", "evidenceRefs": ["cover", "security"] },
+    { "id": "commission", "legalName": "Kentucky School Facilities Construction Commission", "roles": ["other"], "state": "KY", "evidenceRefs": ["commission", "state-support"] }
+  ],
+  "issues": [
+    {
+      "id": "series-2024",
+      "issuerRef": "corporation",
+      "obligorRefs": ["board"],
+      "title": "School Building Revenue Bonds, Series of 2024",
+      "seriesLabel": "Series of 2024",
+      "instrument": "bond",
+      "sector": "k12",
+      "purposeTypes": ["new_money"],
+      "purposeSummary": "Finance Phase I of a new elementary school.",
+      "parAmount": 330000,
+      "termsStatus": "final",
+      "datedDate": "2024-01-25",
+      "datedDateBasis": "date_of_delivery",
+      "closing": { "date": "2024-01-25", "status": "as_reported", "evidenceRefs": ["cover", "index-issue"] },
+      "saleMethod": "competitive",
+      "dealParties": [
+        { "name": "RSA Advisors, LLC", "role": "municipal_advisor", "evidenceRefs": ["parties"] },
+        { "name": "Steptoe & Johnson PLLC", "role": "bond_counsel", "evidenceRefs": ["parties"] },
+        { "name": "US Bank Trust Company, National Association", "role": "paying_agent", "evidenceRefs": ["parties"] },
+        { "name": "US Bank Trust Company, National Association", "role": "registrar", "evidenceRefs": ["parties"] }
+      ],
+      "paymentTerms": {
+        "firstInterestPayment": "2024-08-01", "interestAccrualStart": "2024-01-25",
+        "frequency": "semiannual", "scheduleText": "February 1 and August 1.",
+        "minimumDenomination": 1000, "denominationIncrement": 1000, "evidenceRefs": ["cover", "terms"]
+      },
+      "maturitySchedule": {
+        "coverage": "complete",
+        "securities": [
+          { "id": "term-2029", "maturityDate": "2029-02-01", "principalAmount": 60000, "principalDueAtMaturity": 13000, "principalStructure": "term", "couponType": "fixed", "couponRate": 3.25, "offeringPrice": 100, "offeringYield": 3.25, "evidenceRefs": ["sinking"] },
+          { "id": "term-2037", "maturityDate": "2037-02-01", "principalAmount": 125000, "principalDueAtMaturity": 18000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4, "offeringPrice": 103.468, "offeringYield": 3.5, "evidenceRefs": ["sinking"] },
+          { "id": "term-2044", "maturityDate": "2044-02-01", "principalAmount": 145000, "principalDueAtMaturity": 23000, "principalStructure": "term", "couponType": "fixed", "couponRate": 4, "offeringPrice": 100, "offeringYield": 4, "evidenceRefs": ["sinking"] }
+        ],
+        "evidenceRefs": ["cover", "index-securities"]
+      },
+      "redemption": {
+        "optionalCall": true,
+        "provisions": [
+          { "kind": "optional", "securityRefs": ["term-2037", "term-2044"], "earliestDate": "2032-02-01", "price": 100, "plusAccruedInterest": true, "noticeMinDays": 30, "evidenceRefs": ["calls"] },
+          { "kind": "extraordinary", "price": 100, "triggerOrFormula": "The Corporation may call the bonds in whole or in part upon total destruction of a project building by fire, lightning, windstorm or other hazard and apply casualty insurance proceeds.", "noticeMinDays": 30, "evidenceRefs": ["cover", "calls"] },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2029"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2025-02-01", "principal": 11000 }, { "date": "2026-02-01", "principal": 11000 },
+              { "date": "2027-02-01", "principal": 12000 }, { "date": "2028-02-01", "principal": 13000 }
+            ], "evidenceRefs": ["sinking"]
+          },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2037"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2030-02-01", "principal": 14000 }, { "date": "2031-02-01", "principal": 14000 },
+              { "date": "2032-02-01", "principal": 15000 }, { "date": "2033-02-01", "principal": 15000 },
+              { "date": "2034-02-01", "principal": 16000 }, { "date": "2035-02-01", "principal": 16000 },
+              { "date": "2036-02-01", "principal": 17000 }
+            ], "evidenceRefs": ["sinking"]
+          },
+          {
+            "kind": "mandatory_sinking_fund", "securityRefs": ["term-2044"], "price": 100, "plusAccruedInterest": true,
+            "schedule": [
+              { "date": "2038-02-01", "principal": 18000 }, { "date": "2039-02-01", "principal": 19000 },
+              { "date": "2040-02-01", "principal": 20000 }, { "date": "2041-02-01", "principal": 21000 },
+              { "date": "2042-02-01", "principal": 22000 }, { "date": "2043-02-01", "principal": 22000 }
+            ], "evidenceRefs": ["sinking"]
+          }
+        ],
+        "evidenceRefs": ["calls", "sinking"]
+      },
+      "pledges": [
+        {
+          "kind": "lease_appropriation", "entityRef": "corporation", "lienPriority": "parity",
+          "pledgedSource": "Gross rental revenues under the lease of the school project to the Board, renewable annually at the Board's option.",
+          "collateralAndLimits": "Statutory mortgage lien and revenue pledge on parity with prior qualifying project bonds. A receiver may be appointed on lease default or nonrenewal; foreclosure and sale are unavailable.",
+          "evidenceRefs": ["cover", "security"]
+        }
+      ],
+      "ratings": [
+        { "agency": "Moody’s Investors Service", "grade": "A1", "status": "assigned", "scope": "issue", "evidenceRefs": ["cover", "rating"] }
+      ],
+      "creditSupport": [
+        { "kind": "program_support", "providerRef": "commission", "coveredPaymentsAndTriggers": "The financing plan calls for Commission participation covering 100% of debt service. The agreement is limited to biennial budget periods and can be discontinued at the end of a biennium.", "evidenceRefs": ["state-support"] },
+        { "kind": "program_support", "coveredPaymentsAndTriggers": "If the Board fails to pay rent and funds are insufficient, the Corporation and Commission may request that Kentucky education authorities redirect available undisbursed funds of the Board to the paying agent.", "evidenceRefs": ["state-support"] }
+      ],
+      "tax": {
+        "federalIncome": "exempt", "individualAmtPreference": false, "bankQualified": true,
+        "corporateAmtNotes": "The opinion states that interest is included in adjusted financial statement income for certain corporations subject to the alternative minimum tax for tax years beginning after December 31, 2022.",
+        "stateLocalTreatment": [{ "jurisdiction": "Kentucky and its political subdivisions", "treatment": "exempt", "conditions": "Income and ad valorem taxes on the bonds and interest, as described in the opinion." }],
+        "evidenceRefs": ["cover", "tax"]
+      },
+      "continuingDisclosure": {
+        "applicability": "exempt",
+        "otherReportingTerms": "Bond counsel advised that the bonds are exempt from the undertaking requirement because the principal amount offered does not exceed $1 million.",
+        "priorComplianceSummary": "The Corporation and Board report compliance in all material respects during the prior five years.",
+        "evidenceRefs": ["disclosure", "index-issue"]
+      },
+      "evidenceRefs": ["cover", "introduction", "terms", "index-issue"]
+    }
+  ],
+  "missingValues": {
+    "/issues/0/continuingDisclosure/annualSchedule": { "reason": "not_applicable", "evidenceRefs": ["disclosure"] }
+  }
+}
